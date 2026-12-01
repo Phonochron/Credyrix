@@ -18,3 +18,10 @@ read the connection from the environment and show aggregate results.
 Phase 3 uses the notebooks numbered 06, 06a, 06b and 07. Load the public
 snapshot into a dedicated database with the Phase 3 migration, then run
 `uv run python scripts/execute_business_notebooks.py`.
+
+Phase 4 notebooks 08-12 read frozen artifacts produced by
+`uv run python scripts/run_model_experiments.py` and
+`uv run python scripts/evaluate_model.py`. With the Credyrix kernel installed
+and the local database environment configured, execute them using
+`uv run python scripts/execute_model_notebooks.py`. Running the notebooks
+does not train or select a model. See the [model card](../docs/MODEL_CARD.md).

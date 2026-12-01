@@ -16,3 +16,6 @@ SQL. Phase 3 analytics requires a separate review and authorization.
 Phase 3 delivers exploratory portfolio, payment, synthetic lending and
 statistical analysis. A later phase can review feature engineering with
 train-only safeguards and separately authorized evaluation.
+
+Phase 4 adds offline credit risk modeling and explainability for UCI. Any
+Phase 5 interface or deployment work requires a separate decision.

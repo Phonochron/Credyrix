@@ -1,0 +1,13 @@
+seed: 42
+folds: 5
+selection_ap_tolerance: 0.002
+bootstrap_samples: 300
+thresholds: {start: 5, stop: 95, step: 1}
+experiments:
+  E00: {model: dummy, features: A, options: [{}]}
+  E01: {model: logistic, features: A, options: [{C: 0.3}, {C: 1.0}]}
+  E02: {model: logistic, features: B, options: [{C: 0.3}, {C: 1.0}]}
+  E03: {model: forest, features: A, options: [{max_depth: 6}, {max_depth: 10}]}
+  E04: {model: forest, features: B, options: [{max_depth: 6}, {max_depth: 10}]}
+  E05: {model: xgboost, features: A, options: [{max_depth: 3}, {max_depth: 5}]}
+  E06: {model: xgboost, features: B, options: [{max_depth: 3}, {max_depth: 5}]}

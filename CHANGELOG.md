@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- Add UCI-only credit risk experiments, probability validation, frozen inference, and SHAP and subgroup evidence.
+
 ## 0.4.0
 
 - Add reconciled UCI and synthetic business metrics, exploratory statistics, and executable notebooks.

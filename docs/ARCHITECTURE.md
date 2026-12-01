@@ -22,3 +22,12 @@ PostgreSQL monthly and client-history views preserve source grain and exclude
 labels. Python analytics reconciles SQL outputs, calculates uncertainty and
 writes aggregate artifacts. Synthetic allocation uses its own tables and
 units. See [analytics methodology](ANALYTICS_METHODOLOGY.md).
+
+## Phase 4 experiments
+
+The modeling modules extract the pinned UCI snapshot and verify it against
+the official local data. Separate feature, training and evaluation modules
+record split fingerprints, fit development-only candidates, freeze an
+artifact and perform one internal-test evaluation. No customer decisions or
+service integration are part of Phase 4. See the
+[experiment protocol](EXPERIMENT_PROTOCOL.md).

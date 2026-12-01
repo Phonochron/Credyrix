@@ -1,0 +1,86 @@
+{
+  "profile": "uci_public_demo",
+  "attribution": {
+    "creator": "I-Cheng Yeh",
+    "dataset": "Default of Credit Card Clients",
+    "source": "https://doi.org/10.24432/C55S3H",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptations": "Historical feature extraction, model training, and aggregate evaluation"
+  },
+  "manifest_sha256": "26555f7d9836b04e4d413c5805ae03d39f2f7e9b17c3aed767b71f9138925654",
+  "protocol_sha256": {
+    "configs/model.yaml": "9cb6d1786aa1fab72694f146ee06b53c95e9cdb6e933f6e02f785fc4f9d2bed6",
+    "docs/EXPERIMENT_PROTOCOL.md": "5f23f8ea416ef150d4fd5622b341f32b08e2da80c0211b424cdfd56f4273adbe",
+    "docs/FEATURE_CATALOG.md": "fb44166b435f95dd89bf47744502b3d1f4944b3c1f0344dae0360e0050cfa29a"
+  },
+  "model_sha256": "a34fc4fe1dcc67523391a80c44646a590df84a4b738f62830f057ea0a3d12ccc",
+  "splits": {
+    "train": {
+      "rows": 21000,
+      "positives": 4646,
+      "negatives": 16354,
+      "id_sha256": "e2f03e9a443d75064af144cd8650562098a5aac17de8dc16e89973d8039915b7"
+    },
+    "validation": {
+      "rows": 4500,
+      "positives": 995,
+      "negatives": 3505,
+      "id_sha256": "48af32025b42b2b8e8d3c5115688effc5e88c1615289a0497737d9607bcb7d8b"
+    },
+    "test": {
+      "rows": 4500,
+      "positives": 995,
+      "negatives": 3505,
+      "id_sha256": "8a9aca72647a7bad00f69c574dbed1fd5de89d6e7def94962d33b150f5b60473"
+    }
+  },
+  "experiment": "E05",
+  "feature_set": "A",
+  "calibration": "uncalibrated",
+  "threshold": 0.23,
+  "test_scope": "internal holdout from a previously explored historical sample",
+  "test": {
+    "average_precision": 0.5599402808113475,
+    "roc_auc": 0.7769409099706808,
+    "brier": 0.13469351828098297,
+    "log_loss": 0.4298403263092041,
+    "precision": 0.4755520504731861,
+    "recall": 0.6060301507537689,
+    "f1": 0.5329209014582412,
+    "accuracy": 0.7651111111111111,
+    "flagged_share": 0.2817777777777778,
+    "tn": 2840,
+    "fp": 665,
+    "fn": 392,
+    "tp": 603
+  },
+  "dummy": {
+    "average_precision": 0.22111111111111112,
+    "roc_auc": 0.5,
+    "brier": 0.17222100377928948,
+    "log_loss": 0.5283107113135509,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "accuracy": 0.7788888888888889,
+    "flagged_share": 0.0,
+    "tn": 3505,
+    "fp": 0,
+    "fn": 995,
+    "tp": 0
+  },
+  "bootstrap_ci": {
+    "average_precision": [
+      0.5287221993303636,
+      0.5968042098960222
+    ],
+    "roc_auc": [
+      0.7621516546007723,
+      0.7923279413921379
+    ],
+    "ap_gain_vs_dummy": [
+      0.31061140754455213,
+      0.3682301903482392
+    ]
+  }
+}

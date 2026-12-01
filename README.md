@@ -24,3 +24,10 @@ See the [schema and ERD](docs/DATABASE_SCHEMA.md).
 The Phase 3 runner generates audited aggregates and an executive report from
 local PostgreSQL. Follow the [reproduction guide](docs/ANALYTICS_METHODOLOGY.md)
 and [metric definitions](docs/BUSINESS_METRICS.md).
+
+## Educational credit risk model
+
+See the [model card](docs/MODEL_CARD.md), [protocol](docs/EXPERIMENT_PROTOCOL.md),
+and [evaluation](docs/MODEL_EVALUATION.md) for local Phase 4 reproduction.
+The fitted artifact estimates historical next-month default probability for
+education. It is unsuitable for approval, rejection, or contemporary lending use.
