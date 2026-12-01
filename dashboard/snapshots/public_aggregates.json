@@ -1,0 +1,1981 @@
+{
+  "portfolio": {
+    "profile": "uci_public_demo",
+    "clients": 30000,
+    "labeled_clients": 30000,
+    "missing_labels": 0,
+    "label_coverage": 1.0,
+    "observed_defaults": 6636,
+    "observed_default_share": 0.2212,
+    "credit_limit_ntd": {
+      "mean": 167484.32266666667,
+      "median": 140000.0,
+      "p25": 50000.0,
+      "p75": 240000.0
+    },
+    "monthly_rows": 180000,
+    "complete_status_histories": 30000,
+    "repeated_positive_clients": 5643,
+    "eligible_paid_bill_rows": 130561,
+    "missing_monthly_values": {
+      "bill_ntd": 0,
+      "paid_ntd": 0,
+      "repayment_status_code": 0
+    }
+  },
+  "segments": [
+    {
+      "dimension": "credit_limit_ntd",
+      "segment": "100k-<250k",
+      "clients": 11483,
+      "population_share": 0.382766666667,
+      "labeled_clients": 11483,
+      "outcomes_1": 2236,
+      "observed_default_share": 0.194722633458,
+      "ci_low": 0.187582502042,
+      "ci_high": 0.202066948145,
+      "median_limit_ntd": 170000.0,
+      "median_mean_utilization_proxy": 0.155047916667
+    },
+    {
+      "dimension": "credit_limit_ntd",
+      "segment": "<100k",
+      "clients": 11450,
+      "population_share": 0.381666666667,
+      "labeled_clients": 11450,
+      "outcomes_1": 3412,
+      "observed_default_share": 0.297991266376,
+      "ci_low": 0.289682572332,
+      "ci_high": 0.306435462248,
+      "median_limit_ntd": 50000.0,
+      "median_mean_utilization_proxy": 0.581870833333
+    },
+    {
+      "dimension": "credit_limit_ntd",
+      "segment": ">=250k",
+      "clients": 7067,
+      "population_share": 0.235566666667,
+      "labeled_clients": 7067,
+      "outcomes_1": 988,
+      "observed_default_share": 0.139804726192,
+      "ci_low": 0.131915056152,
+      "ci_high": 0.148085771239,
+      "median_limit_ntd": 350000.0,
+      "median_mean_utilization_proxy": 0.055990873016
+    },
+    {
+      "dimension": "positive_months",
+      "segment": "one",
+      "clients": 4426,
+      "population_share": 0.147533333333,
+      "labeled_clients": 4426,
+      "outcomes_1": 1320,
+      "observed_default_share": 0.298237686399,
+      "ci_low": 0.284939569657,
+      "ci_high": 0.311885730616,
+      "median_limit_ntd": 130000.0,
+      "median_mean_utilization_proxy": 0.084568509615
+    },
+    {
+      "dimension": "positive_months",
+      "segment": "two_or_more",
+      "clients": 5643,
+      "population_share": 0.1881,
+      "labeled_clients": 5643,
+      "outcomes_1": 2982,
+      "observed_default_share": 0.528442317916,
+      "ci_low": 0.5154029392,
+      "ci_high": 0.541442998895,
+      "median_limit_ntd": 70000.0,
+      "median_mean_utilization_proxy": 0.602861111111
+    },
+    {
+      "dimension": "positive_months",
+      "segment": "zero",
+      "clients": 19931,
+      "population_share": 0.664366666667,
+      "labeled_clients": 19931,
+      "outcomes_1": 2334,
+      "observed_default_share": 0.11710400883,
+      "ci_low": 0.112713613357,
+      "ci_high": 0.12164197299,
+      "median_limit_ntd": 160000.0,
+      "median_mean_utilization_proxy": 0.223301515152
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2005-04-01T00:00:00.000",
+      "rows": 30000,
+      "known_status": 30000,
+      "missing_status": 0,
+      "positive_status_rows": 3079,
+      "underspecified_status_rows": 21181,
+      "positive_status_share": 0.102633333333,
+      "eligible_paid_bill_rows": 0,
+      "bill_ntd_mean": 38871.7604,
+      "bill_ntd_median": 17071.0,
+      "bill_ntd_p25": 1256.0,
+      "bill_ntd_p75": 49198.25,
+      "paid_ntd_mean": 5215.502566666667,
+      "paid_ntd_median": 1500.0,
+      "paid_ntd_p25": 117.75,
+      "paid_ntd_p75": 4000.0,
+      "utilization_proxy_mean": 0.318584948254,
+      "utilization_proxy_median": 0.185223888889,
+      "utilization_proxy_p25": 0.0078,
+      "utilization_proxy_p75": 0.582169444444,
+      "paid_to_prior_bill_proxy_mean": null,
+      "paid_to_prior_bill_proxy_median": null,
+      "paid_to_prior_bill_proxy_p25": null,
+      "paid_to_prior_bill_proxy_p75": null
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "rows": 30000,
+      "known_status": 30000,
+      "missing_status": 0,
+      "positive_status_rows": 2968,
+      "underspecified_status_rows": 21493,
+      "positive_status_share": 0.098933333333,
+      "eligible_paid_bill_rows": 25292,
+      "bill_ntd_mean": 40311.40096666667,
+      "bill_ntd_median": 18104.5,
+      "bill_ntd_p25": 1763.0,
+      "bill_ntd_p75": 50190.5,
+      "paid_ntd_mean": 4799.387633333334,
+      "paid_ntd_median": 1500.0,
+      "paid_ntd_p25": 252.5,
+      "paid_ntd_p75": 4031.5,
+      "utilization_proxy_mean": 0.333107940166,
+      "utilization_proxy_median": 0.212026315789,
+      "utilization_proxy_p25": 0.011133088235,
+      "utilization_proxy_p75": 0.602245,
+      "paid_to_prior_bill_proxy_mean": 0.421848967397,
+      "paid_to_prior_bill_proxy_median": 0.055902357235,
+      "paid_to_prior_bill_proxy_p25": 0.036759201876,
+      "paid_to_prior_bill_proxy_p75": 1.0
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "rows": 30000,
+      "known_status": 30000,
+      "missing_status": 0,
+      "positive_status_rows": 3510,
+      "underspecified_status_rows": 20803,
+      "positive_status_share": 0.117,
+      "eligible_paid_bill_rows": 25839,
+      "bill_ntd_mean": 43262.94896666666,
+      "bill_ntd_median": 19052.0,
+      "bill_ntd_p25": 2326.75,
+      "bill_ntd_p75": 54506.0,
+      "paid_ntd_mean": 4826.076866666666,
+      "paid_ntd_median": 1500.0,
+      "paid_ntd_p25": 296.0,
+      "paid_ntd_p75": 4013.25,
+      "utilization_proxy_mean": 0.359502894302,
+      "utilization_proxy_median": 0.242066269841,
+      "utilization_proxy_p25": 0.014298529412,
+      "utilization_proxy_p75": 0.667937218045,
+      "paid_to_prior_bill_proxy_mean": 0.34899410899,
+      "paid_to_prior_bill_proxy_median": 0.051703634766,
+      "paid_to_prior_bill_proxy_p25": 0.035787118788,
+      "paid_to_prior_bill_proxy_p75": 0.829856469538
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "rows": 30000,
+      "known_status": 30000,
+      "missing_status": 0,
+      "positive_status_rows": 4213,
+      "underspecified_status_rows": 19849,
+      "positive_status_share": 0.140433333333,
+      "eligible_paid_bill_rows": 26130,
+      "bill_ntd_mean": 47013.1548,
+      "bill_ntd_median": 20088.5,
+      "bill_ntd_p25": 2666.25,
+      "bill_ntd_p75": 60164.75,
+      "paid_ntd_mean": 5225.6815,
+      "paid_ntd_median": 1800.0,
+      "paid_ntd_p25": 390.0,
+      "paid_ntd_p75": 4505.0,
+      "utilization_proxy_mean": 0.392192321511,
+      "utilization_proxy_median": 0.273135,
+      "utilization_proxy_p25": 0.01603046875,
+      "utilization_proxy_p75": 0.755106521739,
+      "paid_to_prior_bill_proxy_mean": 0.521340688662,
+      "paid_to_prior_bill_proxy_median": 0.061691621472,
+      "paid_to_prior_bill_proxy_p25": 0.036330201647,
+      "paid_to_prior_bill_proxy_p75": 0.956623227168
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "rows": 30000,
+      "known_status": 30000,
+      "missing_status": 0,
+      "positive_status_rows": 4438,
+      "underspecified_status_rows": 19512,
+      "positive_status_share": 0.147933333333,
+      "eligible_paid_bill_rows": 26475,
+      "bill_ntd_mean": 49179.07516666667,
+      "bill_ntd_median": 21200.0,
+      "bill_ntd_p25": 2984.75,
+      "bill_ntd_p75": 64006.25,
+      "paid_ntd_mean": 5921.1635,
+      "paid_ntd_median": 2009.0,
+      "paid_ntd_p25": 833.0,
+      "paid_ntd_p75": 5000.0,
+      "utilization_proxy_mean": 0.411128118958,
+      "utilization_proxy_median": 0.2960575,
+      "utilization_proxy_p25": 0.018318256579,
+      "utilization_proxy_p75": 0.8065,
+      "paid_to_prior_bill_proxy_mean": 0.736542454476,
+      "paid_to_prior_bill_proxy_median": 0.077511864061,
+      "paid_to_prior_bill_proxy_p25": 0.042407546529,
+      "paid_to_prior_bill_proxy_p75": 1.0
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "rows": 30000,
+      "known_status": 30000,
+      "missing_status": 0,
+      "positive_status_rows": 6818,
+      "underspecified_status_rows": 17496,
+      "positive_status_share": 0.227266666667,
+      "eligible_paid_bill_rows": 26825,
+      "bill_ntd_mean": 51223.3309,
+      "bill_ntd_median": 22381.5,
+      "bill_ntd_p25": 3558.75,
+      "bill_ntd_p75": 67091.0,
+      "paid_ntd_mean": 5663.5805,
+      "paid_ntd_median": 2100.0,
+      "paid_ntd_p25": 1000.0,
+      "paid_ntd_p75": 5006.0,
+      "utilization_proxy_mean": 0.423771451325,
+      "utilization_proxy_median": 0.313993857143,
+      "utilization_proxy_p25": 0.022031666667,
+      "utilization_proxy_p75": 0.829843181818,
+      "paid_to_prior_bill_proxy_mean": 0.529908203635,
+      "paid_to_prior_bill_proxy_median": 0.078288100209,
+      "paid_to_prior_bill_proxy_p25": 0.042828327485,
+      "paid_to_prior_bill_proxy_p75": 1.0
+    }
+  ],
+  "statuses": [
+    {
+      "month": "2005-04-01T00:00:00.000",
+      "repayment_status_code": -2,
+      "rows": 4895
+    },
+    {
+      "month": "2005-04-01T00:00:00.000",
+      "repayment_status_code": -1,
+      "rows": 5740
+    },
+    {
+      "month": "2005-04-01T00:00:00.000",
+      "repayment_status_code": 0,
+      "rows": 16286
+    },
+    {
+      "month": "2005-04-01T00:00:00.000",
+      "repayment_status_code": 2,
+      "rows": 2766
+    },
+    {
+      "month": "2005-04-01T00:00:00.000",
+      "repayment_status_code": 3,
+      "rows": 184
+    },
+    {
+      "month": "2005-04-01T00:00:00.000",
+      "repayment_status_code": 4,
+      "rows": 49
+    },
+    {
+      "month": "2005-04-01T00:00:00.000",
+      "repayment_status_code": 5,
+      "rows": 13
+    },
+    {
+      "month": "2005-04-01T00:00:00.000",
+      "repayment_status_code": 6,
+      "rows": 19
+    },
+    {
+      "month": "2005-04-01T00:00:00.000",
+      "repayment_status_code": 7,
+      "rows": 46
+    },
+    {
+      "month": "2005-04-01T00:00:00.000",
+      "repayment_status_code": 8,
+      "rows": 2
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "repayment_status_code": -2,
+      "rows": 4546
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "repayment_status_code": -1,
+      "rows": 5539
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "repayment_status_code": 0,
+      "rows": 16947
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "repayment_status_code": 2,
+      "rows": 2626
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "repayment_status_code": 3,
+      "rows": 178
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "repayment_status_code": 4,
+      "rows": 84
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "repayment_status_code": 5,
+      "rows": 17
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "repayment_status_code": 6,
+      "rows": 4
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "repayment_status_code": 7,
+      "rows": 58
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "repayment_status_code": 8,
+      "rows": 1
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "repayment_status_code": -2,
+      "rows": 4348
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "repayment_status_code": -1,
+      "rows": 5687
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "repayment_status_code": 0,
+      "rows": 16455
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "repayment_status_code": 1,
+      "rows": 2
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "repayment_status_code": 2,
+      "rows": 3159
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "repayment_status_code": 3,
+      "rows": 180
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "repayment_status_code": 4,
+      "rows": 69
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "repayment_status_code": 5,
+      "rows": 35
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "repayment_status_code": 6,
+      "rows": 5
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "repayment_status_code": 7,
+      "rows": 58
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "repayment_status_code": 8,
+      "rows": 2
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "repayment_status_code": -2,
+      "rows": 4085
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "repayment_status_code": -1,
+      "rows": 5938
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "repayment_status_code": 0,
+      "rows": 15764
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "repayment_status_code": 1,
+      "rows": 4
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "repayment_status_code": 2,
+      "rows": 3819
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "repayment_status_code": 3,
+      "rows": 240
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "repayment_status_code": 4,
+      "rows": 76
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "repayment_status_code": 5,
+      "rows": 21
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "repayment_status_code": 6,
+      "rows": 23
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "repayment_status_code": 7,
+      "rows": 27
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "repayment_status_code": 8,
+      "rows": 3
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "repayment_status_code": -2,
+      "rows": 3782
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "repayment_status_code": -1,
+      "rows": 6050
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "repayment_status_code": 0,
+      "rows": 15730
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "repayment_status_code": 1,
+      "rows": 28
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "repayment_status_code": 2,
+      "rows": 3927
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "repayment_status_code": 3,
+      "rows": 326
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "repayment_status_code": 4,
+      "rows": 99
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "repayment_status_code": 5,
+      "rows": 25
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "repayment_status_code": 6,
+      "rows": 12
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "repayment_status_code": 7,
+      "rows": 20
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "repayment_status_code": 8,
+      "rows": 1
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "repayment_status_code": -2,
+      "rows": 2759
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "repayment_status_code": -1,
+      "rows": 5686
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "repayment_status_code": 0,
+      "rows": 14737
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "repayment_status_code": 1,
+      "rows": 3688
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "repayment_status_code": 2,
+      "rows": 2667
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "repayment_status_code": 3,
+      "rows": 322
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "repayment_status_code": 4,
+      "rows": 76
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "repayment_status_code": 5,
+      "rows": 26
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "repayment_status_code": 6,
+      "rows": 11
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "repayment_status_code": 7,
+      "rows": 9
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "repayment_status_code": 8,
+      "rows": 19
+    }
+  ],
+  "transitions": [
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": -2,
+      "pairs": 4102
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": -1,
+      "pairs": 386
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": 0,
+      "pairs": 354
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": 2,
+      "pairs": 53
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": -2,
+      "pairs": 444
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": -1,
+      "pairs": 4110
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 0,
+      "pairs": 1094
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 2,
+      "pairs": 92
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": -1,
+      "pairs": 834
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 0,
+      "pairs": 14735
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 2,
+      "pairs": 717
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": -1,
+      "pairs": 198
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 0,
+      "pairs": 732
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 2,
+      "pairs": 1702
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 3,
+      "pairs": 134
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": -1,
+      "pairs": 10
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 0,
+      "pairs": 31
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 2,
+      "pairs": 47
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 3,
+      "pairs": 37
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 4,
+      "pairs": 59
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 2,
+      "pairs": 9
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 3,
+      "pairs": 5
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 4,
+      "pairs": 23
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 5,
+      "pairs": 12
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 2,
+      "pairs": 4
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 3,
+      "pairs": 2
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 4,
+      "pairs": 1
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 5,
+      "pairs": 3
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 6,
+      "pairs": 3
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": -1,
+      "pairs": 1
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 0,
+      "pairs": 1
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 2,
+      "pairs": 2
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 4,
+      "pairs": 1
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 5,
+      "pairs": 2
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 6,
+      "pairs": 1
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 7,
+      "pairs": 11
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 7,
+      "pairs": 46
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 8.0,
+      "repayment_status_code": 7,
+      "pairs": 1
+    },
+    {
+      "month": "2005-05-01T00:00:00.000",
+      "prior_contiguous_status": 8.0,
+      "repayment_status_code": 8,
+      "pairs": 1
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": -2,
+      "pairs": 3910
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": -1,
+      "pairs": 336
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": 0,
+      "pairs": 237
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": 2,
+      "pairs": 63
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": -2,
+      "pairs": 435
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": -1,
+      "pairs": 4112
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 0,
+      "pairs": 802
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 2,
+      "pairs": 190
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": -2,
+      "pairs": 3
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": -1,
+      "pairs": 1117
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 0,
+      "pairs": 14825
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 1,
+      "pairs": 1
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 2,
+      "pairs": 1001
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": -1,
+      "pairs": 116
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 0,
+      "pairs": 573
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 1,
+      "pairs": 1
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 2,
+      "pairs": 1805
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 3,
+      "pairs": 131
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": -1,
+      "pairs": 5
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 0,
+      "pairs": 15
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 2,
+      "pairs": 78
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 3,
+      "pairs": 41
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 4,
+      "pairs": 39
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": -1,
+      "pairs": 1
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 0,
+      "pairs": 2
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 2,
+      "pairs": 21
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 3,
+      "pairs": 4
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 4,
+      "pairs": 26
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 5,
+      "pairs": 30
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 0,
+      "pairs": 1
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 2,
+      "pairs": 1
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 3,
+      "pairs": 3
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 4,
+      "pairs": 4
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 5,
+      "pairs": 5
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 6,
+      "pairs": 3
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 6,
+      "pairs": 1
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 7,
+      "pairs": 3
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 3,
+      "pairs": 1
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 6,
+      "pairs": 1
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 7,
+      "pairs": 55
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 8,
+      "pairs": 1
+    },
+    {
+      "month": "2005-06-01T00:00:00.000",
+      "prior_contiguous_status": 8.0,
+      "repayment_status_code": 8,
+      "pairs": 1
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": -2,
+      "pairs": 3652
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": -1,
+      "pairs": 353
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": 0,
+      "pairs": 261
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": 2,
+      "pairs": 82
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": -2,
+      "pairs": 431
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": -1,
+      "pairs": 4379
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 0,
+      "pairs": 554
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 2,
+      "pairs": 323
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": -1,
+      "pairs": 981
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 0,
+      "pairs": 14255
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 1,
+      "pairs": 1
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 2,
+      "pairs": 1218
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 1.0,
+      "repayment_status_code": 1,
+      "pairs": 2
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": -2,
+      "pairs": 2
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": -1,
+      "pairs": 220
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 0,
+      "pairs": 672
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 1,
+      "pairs": 1
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 2,
+      "pairs": 2060
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 3,
+      "pairs": 204
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": -1,
+      "pairs": 3
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 0,
+      "pairs": 19
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 2,
+      "pairs": 78
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 3,
+      "pairs": 33
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 4,
+      "pairs": 47
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": -1,
+      "pairs": 2
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 0,
+      "pairs": 2
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 2,
+      "pairs": 19
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 3,
+      "pairs": 3
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 4,
+      "pairs": 26
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 5,
+      "pairs": 17
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 0,
+      "pairs": 1
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 2,
+      "pairs": 7
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 4,
+      "pairs": 2
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 5,
+      "pairs": 4
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 6,
+      "pairs": 21
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 2,
+      "pairs": 1
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 6,
+      "pairs": 2
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 7,
+      "pairs": 2
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 2,
+      "pairs": 31
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 7,
+      "pairs": 25
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 8,
+      "pairs": 2
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 8.0,
+      "repayment_status_code": 4,
+      "pairs": 1
+    },
+    {
+      "month": "2005-07-01T00:00:00.000",
+      "prior_contiguous_status": 8.0,
+      "repayment_status_code": 8,
+      "pairs": 1
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": -2,
+      "pairs": 3377
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": -1,
+      "pairs": 402
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": 0,
+      "pairs": 239
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": 1,
+      "pairs": 12
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": 2,
+      "pairs": 55
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": -2,
+      "pairs": 401
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": -1,
+      "pairs": 4673
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 0,
+      "pairs": 548
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 1,
+      "pairs": 9
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 2,
+      "pairs": 307
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": -2,
+      "pairs": 1
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": -1,
+      "pairs": 571
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 0,
+      "pairs": 14074
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 1,
+      "pairs": 1
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 2,
+      "pairs": 1117
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 1.0,
+      "repayment_status_code": 1,
+      "pairs": 4
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": -2,
+      "pairs": 3
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": -1,
+      "pairs": 385
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 0,
+      "pairs": 837
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 1,
+      "pairs": 2
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 2,
+      "pairs": 2302
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 3,
+      "pairs": 290
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": -1,
+      "pairs": 19
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 0,
+      "pairs": 27
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 2,
+      "pairs": 88
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 3,
+      "pairs": 24
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 4,
+      "pairs": 82
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 0,
+      "pairs": 4
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 2,
+      "pairs": 22
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 3,
+      "pairs": 9
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 4,
+      "pairs": 16
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 5,
+      "pairs": 25
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 0,
+      "pairs": 1
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 2,
+      "pairs": 6
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 3,
+      "pairs": 1
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 4,
+      "pairs": 1
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 6,
+      "pairs": 12
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 2,
+      "pairs": 2
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 3,
+      "pairs": 1
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 7,
+      "pairs": 20
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 2,
+      "pairs": 25
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 3,
+      "pairs": 1
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 8,
+      "pairs": 1
+    },
+    {
+      "month": "2005-08-01T00:00:00.000",
+      "prior_contiguous_status": 8.0,
+      "repayment_status_code": 2,
+      "pairs": 3
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": -2,
+      "pairs": 2561
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": -2.0,
+      "repayment_status_code": 1,
+      "pairs": 1221
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": -2,
+      "pairs": 193
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": -1,
+      "pairs": 4641
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 0,
+      "pairs": 478
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 1,
+      "pairs": 612
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": -1.0,
+      "repayment_status_code": 2,
+      "pairs": 126
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": -1,
+      "pairs": 603
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 0,
+      "pairs": 14259
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 1,
+      "pairs": 3
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 0.0,
+      "repayment_status_code": 2,
+      "pairs": 865
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 1.0,
+      "repayment_status_code": 1,
+      "pairs": 28
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": -2,
+      "pairs": 5
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": -1,
+      "pairs": 387
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 1,
+      "pairs": 1672
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 2,
+      "pairs": 1591
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 2.0,
+      "repayment_status_code": 3,
+      "pairs": 272
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": -1,
+      "pairs": 47
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 1,
+      "pairs": 109
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 2,
+      "pairs": 71
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 3,
+      "pairs": 41
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 3.0,
+      "repayment_status_code": 4,
+      "pairs": 58
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": -1,
+      "pairs": 5
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 1,
+      "pairs": 32
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 2,
+      "pairs": 14
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 3,
+      "pairs": 8
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 4,
+      "pairs": 15
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 4.0,
+      "repayment_status_code": 5,
+      "pairs": 25
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": -1,
+      "pairs": 3
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 1,
+      "pairs": 7
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 3,
+      "pairs": 1
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 4,
+      "pairs": 3
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 5.0,
+      "repayment_status_code": 6,
+      "pairs": 11
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 1,
+      "pairs": 2
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 5,
+      "pairs": 1
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 6.0,
+      "repayment_status_code": 7,
+      "pairs": 9
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 1,
+      "pairs": 1
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 7.0,
+      "repayment_status_code": 8,
+      "pairs": 19
+    },
+    {
+      "month": "2005-09-01T00:00:00.000",
+      "prior_contiguous_status": 8.0,
+      "repayment_status_code": 1,
+      "pairs": 1
+    }
+  ],
+  "synthetic": {
+    "profile": "original_synthetic",
+    "as_of": "2024-09-30",
+    "loans": 120,
+    "due_schedules": 535,
+    "future_schedules": 9,
+    "due_cents": 11164623,
+    "gross_collected_cents": 8468838,
+    "credited_due_cents": 8468838,
+    "credited_future_cents": 0,
+    "excess_cents": 0,
+    "collection_rate": 0.7585422275342392,
+    "on_time_schedules": 137,
+    "on_time_rate": 0.2560747663551402,
+    "overdue_schedules": 121,
+    "overdue_remaining_due_cents": 2695785,
+    "median_days_past_due": 117.0,
+    "max_days_past_due": 234,
+    "recorded_payments": 414
+  },
+  "insights": [
+    {
+      "id": "I01",
+      "question": "What is the observed outcome baseline?",
+      "profile": "uci_public_demo",
+      "population": "All labeled clients",
+      "method": "Binary outcomes at client grain",
+      "finding": "6,636/30,000 (22.12%).",
+      "evidence": "U01/U02",
+      "interpretation": "The denominator is complete for this snapshot.",
+      "recommendation": "Show labeled coverage alongside any comparison.",
+      "limitations": "Historical Taiwan sample; descriptive, unadjusted and not causal."
+    },
+    {
+      "id": "I02",
+      "question": "How wide are typical observed limits?",
+      "profile": "uci_public_demo",
+      "population": "All clients",
+      "method": "Interquartile range",
+      "finding": "Median 140,000 NTD; middle half 50,000-240,000 NTD.",
+      "evidence": "U03",
+      "interpretation": "The middle half spans several limit bands.",
+      "recommendation": "Report quartiles alongside the mean.",
+      "limitations": "Historical Taiwan sample; descriptive, unadjusted and not causal."
+    },
+    {
+      "id": "I03",
+      "question": "How does positive-status frequency vary across observed months?",
+      "profile": "uci_public_demo",
+      "population": "April and September monthly rows",
+      "method": "Positive codes over all recorded codes",
+      "finding": "10.26% in 2005-04; 22.73% in 2005-09.",
+      "evidence": "U07",
+      "interpretation": "Endpoint frequencies differ within the six recorded months.",
+      "recommendation": "Inspect transitions before interpreting endpoint changes.",
+      "limitations": "Historical Taiwan sample; descriptive, unadjusted and not causal."
+    },
+    {
+      "id": "I04",
+      "question": "How large is the repeated-positive segment?",
+      "profile": "uci_public_demo",
+      "population": "Clients with complete status history",
+      "method": "Fixed two-or-more-month threshold and Wilson interval",
+      "finding": "5,643 clients; observed outcome share 52.84% (95% CI 51.54%-54.14%).",
+      "evidence": "U08/U09",
+      "interpretation": "Repeated positive status identifies an observed behavioral group.",
+      "recommendation": "Monitor group counts with uncertainty before comparing outcomes.",
+      "limitations": "Historical Taiwan sample; descriptive, unadjusted and not causal."
+    },
+    {
+      "id": "I05",
+      "question": "How much payment proxy data is usable?",
+      "profile": "uci_public_demo",
+      "population": "All client-month rows",
+      "method": "Only contiguous prior positive bills qualify",
+      "finding": "130,561/180,000 rows eligible; first month has zero.",
+      "evidence": "U06/U10",
+      "interpretation": "The proxy omits rows by design, so eligible clients differ in coverage.",
+      "recommendation": "Report coverage separately and avoid imputing first-month ratios.",
+      "limitations": "Historical Taiwan sample; descriptive, unadjusted and not causal."
+    },
+    {
+      "id": "I06",
+      "question": "Does the lagged-payment contrast warrant follow-up?",
+      "profile": "uci_public_demo",
+      "population": "Labeled clients with at least three eligible months",
+      "method": "Client-level rate difference with Holm adjustment",
+      "finding": "Difference 11.61 pp (95% CI 10.64 to 12.57); adjusted p=5.42e-109.",
+      "evidence": "H4",
+      "interpretation": "The effect describes this proxy-defined comparison without adjustment for other factors.",
+      "recommendation": "Check robustness to the proxy rule before operational use.",
+      "limitations": "Historical Taiwan sample; descriptive, unadjusted and not causal."
+    },
+    {
+      "id": "I07",
+      "question": "How much of scheduled cash was collected?",
+      "profile": "original_synthetic",
+      "population": "Synthetic schedules due through 2024-09-30",
+      "method": "Allocate by schedule and cap credit at amount due",
+      "finding": "8,468,838/11,164,623 demo cents (75.85%).",
+      "evidence": "S02",
+      "interpretation": "Gross cash can differ from credited cash because of future-due allocations or excess.",
+      "recommendation": "Display credited and gross cash separately.",
+      "limitations": "Independent synthetic schedules in demo cents; no real portfolio inference."
+    },
+    {
+      "id": "I08",
+      "question": "What remains overdue in the synthetic snapshot?",
+      "profile": "original_synthetic",
+      "population": "Past-due synthetic schedules at 2024-09-30",
+      "method": "Remaining due after cutoff-filtered payments",
+      "finding": "121 obligations remain overdue; maximum DPD 234 days.",
+      "evidence": "S04",
+      "interpretation": "The view describes open scheduled obligations only.",
+      "recommendation": "Prioritize aged obligations in a demonstration workflow.",
+      "limitations": "Independent synthetic schedules in demo cents; no real portfolio inference."
+    }
+  ],
+  "audit": [
+    {
+      "status": "committed",
+      "ended_utc": "2026-12-01 16:36:56.304044",
+      "source_counts": {
+        "uci_clients": 30000,
+        "synthetic_loans": 120,
+        "synthetic_payments": 425,
+        "synthetic_schedules": 544,
+        "uci_monthly_history": 180000
+      },
+      "loaded_counts": {
+        "uci_clients": 30000,
+        "uci_outcomes": 30000,
+        "synthetic_loans": 120,
+        "synthetic_payments": 425,
+        "synthetic_schedules": 544,
+        "uci_monthly_history": 180000
+      },
+      "rejected_rows": 0,
+      "duration_ms": 2578
+    }
+  ],
+  "latest": {
+    "manifest_sha256": "26555f7d9836b04e4d413c5805ae03d39f2f7e9b17c3aed767b71f9138925654",
+    "snapshot_utc": "2026-12-01 16:36:56.304044"
+  },
+  "bounds": [
+    10000,
+    1000000
+  ],
+  "version": "phase05-public-1",
+  "snapshot_date": "2026-12-02"
+}

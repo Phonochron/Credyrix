@@ -1,0 +1,12 @@
+.cred-kicker {
+  display: inline-block;
+  margin: 0 0 .35rem;
+  padding: .18rem .65rem;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  font-weight: 650;
+  font-size: .72rem;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  color: inherit;
+}

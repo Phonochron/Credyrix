@@ -31,3 +31,10 @@ record split fingerprints, fit development-only candidates, freeze an
 artifact and perform one internal-test evaluation. No customer decisions or
 service integration are part of Phase 4. See the
 [experiment protocol](EXPERIMENT_PROTOCOL.md).
+
+## Phase 5 dashboard
+
+The Streamlit application consumes aggregate services over a read-only
+PostgreSQL transaction or the explicitly selected checksum-verified local
+snapshot. Frozen model evidence and optional trusted local inference are
+independent of analytical filters. See [dashboard guide](DASHBOARD_GUIDE.md).

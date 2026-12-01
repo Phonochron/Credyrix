@@ -25,3 +25,8 @@ Phase 4 notebooks 08-12 read frozen artifacts produced by
 and the local database environment configured, execute them using
 `uv run python scripts/execute_model_notebooks.py`. Running the notebooks
 does not train or select a model. See the [model card](../docs/MODEL_CARD.md).
+
+Notebook 13 validates the dashboard against the real approved PostgreSQL
+snapshot and the verified frozen model. Configure the environment as described
+in the [dashboard guide](../docs/DASHBOARD_GUIDE.md) and run
+`uv run python -m scripts.execute_dashboard_notebook`.

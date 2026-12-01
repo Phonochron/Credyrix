@@ -31,3 +31,10 @@ See the [model card](docs/MODEL_CARD.md), [protocol](docs/EXPERIMENT_PROTOCOL.md
 and [evaluation](docs/MODEL_EVALUATION.md) for local Phase 4 reproduction.
 The fitted artifact estimates historical next-month default probability for
 education. It is unsuitable for approval, rejection, or contemporary lending use.
+
+## Interactive dashboard
+
+Run `uv run python -m streamlit run dashboard/app.py` from the project root.
+The default mode uses the verified aggregate snapshot. A local PostgreSQL
+database and frozen artifact can be configured separately.
+See the [dashboard guide](docs/DASHBOARD_GUIDE.md).

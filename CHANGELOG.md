@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- Add the eight-page Streamlit financial intelligence workspace with verified snapshot and PostgreSQL modes.
+- Add educational inference, frozen model evidence, and reproducible dashboard validation.
+
 ## 0.5.0
 
 - Add UCI-only credit risk experiments, probability validation, frozen inference, and SHAP and subgroup evidence.

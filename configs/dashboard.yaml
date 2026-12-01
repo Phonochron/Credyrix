@@ -1,0 +1,7 @@
+default_mode: snapshot
+snapshot_version: "phase05-public-1"
+snapshot_date: "2026-12-02"
+snapshot_path: dashboard/snapshots/public_aggregates.json
+model_evidence_path: dashboard/snapshots/model_evidence.json
+model_reference: reports/model/uci_internal_validation.json
+source_manifest: data/processed/uci_public_demo/manifest.json

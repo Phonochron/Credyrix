@@ -1,0 +1,61 @@
+"""Named navigation for the approved dashboard pages."""
+
+import streamlit as st
+
+
+def navigation():
+    groups = {
+        "Workspace": [
+            st.Page(
+                "pages/overview.py",
+                title="Executive overview",
+                icon=":material/space_dashboard:",
+                default=True,
+            ),
+            st.Page(
+                "pages/portfolio.py",
+                title="UCI portfolio",
+                icon=":material/pie_chart:",
+            ),
+            st.Page(
+                "pages/payments.py",
+                title="Payment intelligence",
+                icon=":material/calendar_month:",
+            ),
+            st.Page(
+                "pages/business_insights.py",
+                title="Business insights",
+                icon=":material/lightbulb:",
+            ),
+        ],
+        "Simulation & model": [
+            st.Page(
+                "pages/lending_operations.py",
+                title="Synthetic lending",
+                icon=":material/account_balance:",
+            ),
+            st.Page(
+                "pages/credit_risk.py",
+                title="Credit risk demo",
+                icon=":material/analytics:",
+            ),
+            st.Page(
+                "pages/model_performance.py",
+                title="Model performance",
+                icon=":material/monitoring:",
+            ),
+        ],
+        "Trust": [
+            st.Page(
+                "pages/data_governance.py",
+                title="Data governance",
+                icon=":material/shield:",
+            ),
+        ],
+    }
+    selected = st.navigation(groups, position="hidden")
+    for label, pages in groups.items():
+        st.sidebar.caption(label.upper())
+        for page in pages:
+            st.sidebar.page_link(page, width="stretch")
+    return selected

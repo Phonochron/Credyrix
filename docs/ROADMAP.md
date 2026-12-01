@@ -19,3 +19,6 @@ train-only safeguards and separately authorized evaluation.
 
 Phase 4 adds offline credit risk modeling and explainability for UCI. Any
 Phase 5 interface or deployment work requires a separate decision.
+
+Phase 5 implements and verifies the local dashboard. Hosted deployments,
+Excel reporting and other Phase 6 scope require separate review.
