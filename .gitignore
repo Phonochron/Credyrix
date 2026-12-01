@@ -29,3 +29,13 @@ __pycache__/
 !artifacts/metrics/.gitkeep
 !artifacts/figures/.gitkeep
 !artifacts/experiments/.gitkeep
+docs/sources/kaggle_competition_rules.txt
+# Home Credit research outputs remain local.
+notebooks/0[1-4]_*.ipynb
+notebooks/02b_relational_integrity_investigation.ipynb
+configs/source_manifest.json
+docs/DATASET_CARD.md
+docs/DATA_DICTIONARY.md
+reports/data_quality/phase_01_audit.md
+reports/development/phase_01_completion.md
+reports/development/phase_01_remediation.md

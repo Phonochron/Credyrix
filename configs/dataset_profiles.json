@@ -1,0 +1,12 @@
+{
+  "uci_public_demo": {
+    "enabled": true,
+    "publication": true,
+    "source": "https://archive.ics.uci.edu/static/public/350/data.csv",
+    "input": "data/raw/uci_public_demo/credit_cards.csv",
+    "output": "data/processed/uci_public_demo",
+    "sha256": "45bcf4df62ff2e237a74eb155cabfb4bbbc171219a0637daef44fdad07503dd0",
+    "rows": 30000,
+    "synthetic_seed": 350
+  }
+}

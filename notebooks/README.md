@@ -1,21 +1,11 @@
 # Notebooks
 
-Run `uv sync --locked`, then `uv run python -m ipykernel install --sys-prefix --name credyrix --display-name "Python (Credyrix)"`. Launch with `uv run jupyter lab` and choose **Python (Credyrix)**. Run the environment check from the project root or the notebooks directory.
+Run `uv sync --locked` and install the project kernel with
+`uv run python -m ipykernel install --sys-prefix --name credyrix --display-name "Python (Credyrix)"`.
 
-Planned sequence (not yet implemented):
-
-00. Environment check
-01. Data acquisition
-02. Data quality audit
-03. Exploratory data analysis
-04. Data cleaning
-05. Relational data analysis
-06. Business analytics
-07. Statistical analysis
-08. Feature engineering
-09. Baseline models
-10. Model comparison
-11. Model evaluation
-12. Model explainability
-
-Future notebooks will be created when their phase is authorized; no findings are assumed.
+The public sequence is under `notebooks/uci_public_demo/`: acquisition,
+quality, exploration, cleaning, and relational preparation. Run
+`uv run python scripts/execute_public_notebooks.py` from the project root.
+See the [UCI dataset card](../docs/UCI_DATASET_CARD.md) and
+[attribution](../docs/DATA_LICENSES.md). Previous research notebooks are
+retained locally under the suspended research profile.

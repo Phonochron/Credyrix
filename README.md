@@ -1,9 +1,14 @@
 # Credyrix: Lending Portfolio Intelligence System
 
-Credyrix is an educational analytics and decision-support project for exploring lending portfolios and credit risk. It is not an automated lending approval system. Phase 0 establishes the development foundation; the Home Credit Default Risk dataset has not been acquired and no business findings or models are available.
+Credyrix is an educational analytics and decision-support project for exploring consumer credit. Its public demo profile is based on UCI credit-card observations and a separate original synthetic lending example.
 
-## Setup (Windows)
+Install Python 3.11 and uv, then run `uv sync --locked`. Place the official UCI CSV in the path specified by the dataset card. From the project root:
 
-Install Python 3.11 and [uv](https://docs.astral.sh/uv/), then run `uv sync --locked`. Start JupyterLab with `uv run jupyter lab` and select the project environment kernel configured in the notebook instructions. Run checks with `uv run ruff check .`, `uv run ruff format --check .`, and `uv run pytest -q`.
+```powershell
+uv run python scripts/run_dataset_profile.py --profile uci_public_demo
+uv run python -m ipykernel install --sys-prefix --name credyrix --display-name "Python (Credyrix)"
+uv run python scripts/execute_public_notebooks.py
+uv run pytest -q
+```
 
-See [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md), and [notebooks](notebooks/README.md). Training is intended to run locally. Future deployment targets are Streamlit Community Cloud, Neon PostgreSQL, and Looker Studio; none is provisioned in Phase 0.
+See the [UCI dataset card](docs/UCI_DATASET_CARD.md), [license and attribution](docs/DATA_LICENSES.md), and [publication policy](docs/DATA_GOVERNANCE.md). Phase 1 passes for the v0.2.0 public profile. Future hosting targets are Streamlit Community Cloud and Neon PostgreSQL.

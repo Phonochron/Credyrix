@@ -3,3 +3,7 @@
 Future flow: source data ? ingestion and validation ? transformations and relational storage ? analytics and features ? local model training and evaluation ? reports and visualization. The `src/credyrix` package will house modular implementations as phases require them; notebooks orchestrate reproducible analysis. Configuration, SQL, tests, data, reports, and artifacts have separate directories.
 
 Phase 0 contains no pipeline, database, trained model, dashboard, or cloud resources. Raw and processed data and generated artifacts remain local; code, documentation, locks, and approved small fixtures may be tracked.
+
+## Dataset profiles
+
+The UCI adapter directly verifies a pinned official CSV, validates the source schema, and materializes client and monthly history tables. A separate seeded generator produces synthetic loan, schedule and payment tables using original rules. The public publication allowlist excludes local research inputs and derivatives. See [ADR 0002](decisions/0002-dual-dataset-architecture.md).

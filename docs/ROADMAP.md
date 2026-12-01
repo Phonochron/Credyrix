@@ -7,3 +7,5 @@
 5. Reporting and interactive visualization; deployment only after explicit approval.
 
 Each phase requires verified outputs and documented limitations before proceeding. Dates, results, and later-phase implementations are not established.
+
+Phase 1 passes for the public profile at v0.2.0. Phase 2 may be reviewed separately, starting with relational design for UCI monthly history and original synthetic lending.

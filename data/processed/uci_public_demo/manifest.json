@@ -1,0 +1,45 @@
+{
+  "profile": "uci_public_demo",
+  "source": {
+    "file": "credit_cards.csv",
+    "bytes": 2897080,
+    "sha256": "45bcf4df62ff2e237a74eb155cabfb4bbbc171219a0637daef44fdad07503dd0"
+  },
+  "tables": {
+    "uci_clients": {
+      "file": "uci_clients.csv",
+      "bytes": 2867447,
+      "sha256": "3faf49e94d896ada33efcedcbd701ffd778edf63ae295952f65f6d69750a68e2",
+      "rows": 30000,
+      "origin": "uci_public_demo"
+    },
+    "uci_monthly_history": {
+      "file": "uci_monthly_history.csv",
+      "bytes": 4622966,
+      "sha256": "eb4fb89b6f7112ac3bf5c7fc05c5935ddf9dc731de7f37bb19ab5f6c175fec90",
+      "rows": 180000,
+      "origin": "uci_public_demo"
+    },
+    "synthetic_loans": {
+      "file": "synthetic_loans.csv",
+      "bytes": 5050,
+      "sha256": "dd8b86a11dbcb404b0368d58f0bf8907eec0276e5c5a8e107fc97d05f292072d",
+      "rows": 120,
+      "origin": "original_synthetic"
+    },
+    "synthetic_schedules": {
+      "file": "synthetic_schedules.csv",
+      "bytes": 22272,
+      "sha256": "385bdbcc44f104d7a89347b82fafffd494fe4a4494f2e4a38e5fedfadcf642d1",
+      "rows": 544,
+      "origin": "original_synthetic"
+    },
+    "synthetic_payments": {
+      "file": "synthetic_payments.csv",
+      "bytes": 17412,
+      "sha256": "0fd027f2f96f6771a958b59ecdcd6ae45e6c05692ee5a4b7c0c5313268865259",
+      "rows": 425,
+      "origin": "original_synthetic"
+    }
+  }
+}
