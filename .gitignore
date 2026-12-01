@@ -1,0 +1,31 @@
+# Environments and secrets
+.venv/
+.env
+.env.*
+!.env.example
+# Data and generated artifacts
+data/raw/*
+data/interim/*
+data/processed/*
+artifacts/models/*
+artifacts/metrics/*
+artifacts/figures/*
+artifacts/experiments/*
+# Caches and local outputs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.uv-cache/
+*.egg-info/
+*.tmp
+
+# Preserve directory structure without tracking generated contents
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!artifacts/models/.gitkeep
+!artifacts/metrics/.gitkeep
+!artifacts/figures/.gitkeep
+!artifacts/experiments/.gitkeep
