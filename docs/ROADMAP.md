@@ -12,3 +12,7 @@ Phase 1 passes for the public profile at v0.2.0. Phase 2 builds a local PostgreS
 
 Phase 2 establishes local PostgreSQL migrations, ETL, validation and descriptive
 SQL. Phase 3 analytics requires a separate review and authorization.
+
+Phase 3 delivers exploratory portfolio, payment, synthetic lending and
+statistical analysis. A later phase can review feature engineering with
+train-only safeguards and separately authorized evaluation.

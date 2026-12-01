@@ -15,3 +15,10 @@ synthetic core tables, descriptive analytics views, and audit logs. The UCI
 outcome has its own table and is absent from the features view. See the
 [database schema](DATABASE_SCHEMA.md), [ETL instructions](ETL_PIPELINE.md), and
 [architecture decision](decisions/0003-postgresql-etl-architecture.md).
+
+## Phase 3 analytics
+
+PostgreSQL monthly and client-history views preserve source grain and exclude
+labels. Python analytics reconciles SQL outputs, calculates uncertainty and
+writes aggregate artifacts. Synthetic allocation uses its own tables and
+units. See [analytics methodology](ANALYTICS_METHODOLOGY.md).

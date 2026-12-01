@@ -14,3 +14,7 @@ Phase 2 uses `05_relational_data_analysis.ipynb`, `05a_sql_query_exploration.ipy
 and `05b_etl_validation.ipynb`. Run the migration and two ETL loads first,
 then run `uv run python scripts/execute_database_notebooks.py`. The notebooks
 read the connection from the environment and show aggregate results.
+
+Phase 3 uses the notebooks numbered 06, 06a, 06b and 07. Load the public
+snapshot into a dedicated database with the Phase 3 migration, then run
+`uv run python scripts/execute_business_notebooks.py`.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Add reconciled UCI and synthetic business metrics, exploratory statistics, and executable notebooks.
+
 ## 0.3.0
 
 - Add local PostgreSQL migrations and a transactional, repeatable ETL for the public profile.

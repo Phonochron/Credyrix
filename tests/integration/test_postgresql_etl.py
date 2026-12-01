@@ -54,7 +54,7 @@ def test_migration_constraints(migrated):
     with migrated.connect() as conn:
         assert (
             conn.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one()
-            == "0003_public_etl"
+            == "0004_business_analytics"
         )
     for sql in (
         "INSERT INTO core.uci_outcomes VALUES (9876,1)",
@@ -131,3 +131,34 @@ def test_copy_reconciliation_and_atomic_repeat(migrated, monkeypatch):
             ).scalar_one()
             == 2
         )
+
+
+def test_business_views_preserve_grain_and_align_paid_proxy(migrated):
+    from credyrix.analytics.portfolio import portfolio, read_uci
+
+    with migrated.connect() as conn:
+        conn.exec_driver_sql("""
+            INSERT INTO core.uci_clients VALUES (2,100,1,1,1,25),(3,250,1,1,1,25)
+        """)
+        conn.exec_driver_sql("INSERT INTO core.uci_outcomes VALUES (2,1)")
+        conn.exec_driver_sql("""
+            INSERT INTO core.uci_monthly_history VALUES
+             (2,'2005-04-01',1,100,15),(2,'2005-05-01',0,0,50),
+             (2,'2005-06-01',2,25,10),(2,'2005-08-01',1,80,20)
+        """)
+        clients, months = read_uci(conn)
+        fixture = months.loc[months.client_id.eq(2)]
+        assert len(fixture) == 4
+        assert fixture.paid_to_prior_bill_proxy.dropna().tolist() == [0.5]
+        assert fixture.prior_contiguous_status.count() == 2
+        result = portfolio(clients.loc[clients.client_id.isin([2, 3])], fixture)
+        assert result["clients"] == 2
+        assert result["labeled_clients"] == 1
+        assert result["observed_default_share"] == 1.0
+        assert result["eligible_paid_bill_rows"] == 1
+        sql = conn.exec_driver_sql("""
+            SELECT count(*) FROM core.uci_clients c
+            LEFT JOIN core.uci_outcomes o USING (client_id)
+            WHERE c.client_id IN (2,3) AND o.default_payment_next_month = 1
+        """).scalar_one()
+        assert sql == result["observed_defaults"]

@@ -18,3 +18,9 @@ See the [UCI dataset card](docs/UCI_DATASET_CARD.md), [license and attribution](
 Follow the [database and ETL setup](docs/ETL_PIPELINE.md) to migrate the database,
 load the five public inputs, and run the SQL notebooks and integration tests.
 See the [schema and ERD](docs/DATABASE_SCHEMA.md).
+
+## Business and statistical analytics
+
+The Phase 3 runner generates audited aggregates and an executive report from
+local PostgreSQL. Follow the [reproduction guide](docs/ANALYTICS_METHODOLOGY.md)
+and [metric definitions](docs/BUSINESS_METRICS.md).
