@@ -7,3 +7,11 @@ Phase 0 contains no pipeline, database, trained model, dashboard, or cloud resou
 ## Dataset profiles
 
 The UCI adapter directly verifies a pinned official CSV, validates the source schema, and materializes client and monthly history tables. A separate seeded generator produces synthetic loan, schedule and payment tables using original rules. The public publication allowlist excludes local research inputs and derivatives. See [ADR 0002](decisions/0002-dual-dataset-architecture.md).
+
+## Phase 2: PostgreSQL
+
+A local PostgreSQL instance supports typed staging, separate normalized UCI and
+synthetic core tables, descriptive analytics views, and audit logs. The UCI
+outcome has its own table and is absent from the features view. See the
+[database schema](DATABASE_SCHEMA.md), [ETL instructions](ETL_PIPELINE.md), and
+[architecture decision](decisions/0003-postgresql-etl-architecture.md).

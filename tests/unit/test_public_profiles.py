@@ -64,7 +64,7 @@ def test_synthetic_repeatability_and_invariants():
         "data/raw/application_train.csv",
         "notebooks/02b_relational_integrity_investigation.ipynb",
         "artifacts/metrics/dataset_audit.json",
-        "docs/DATA_DICTIONARY.md",
+        "docs/DATASET_CARD.md",
         "data/processed/uci_public_demo/application_train.csv",
     ],
 )

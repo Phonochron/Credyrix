@@ -12,3 +12,9 @@ uv run pytest -q
 ```
 
 See the [UCI dataset card](docs/UCI_DATASET_CARD.md), [license and attribution](docs/DATA_LICENSES.md), and [publication policy](docs/DATA_GOVERNANCE.md). Phase 1 passes for the v0.2.0 public profile. Future hosting targets are Streamlit Community Cloud and Neon PostgreSQL.
+
+## Local PostgreSQL
+
+Follow the [database and ETL setup](docs/ETL_PIPELINE.md) to migrate the database,
+load the five public inputs, and run the SQL notebooks and integration tests.
+See the [schema and ERD](docs/DATABASE_SCHEMA.md).

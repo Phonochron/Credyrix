@@ -1,10 +1,18 @@
 [project]
 name = "credyrix"
-version = "0.2.0"
+version = "0.3.0"
 description = "Lending portfolio intelligence foundation"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
-dependencies = ["numpy", "pandas", "matplotlib", "seaborn"]
+dependencies = [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "sqlalchemy>=2,<3",
+    "psycopg[binary]>=3,<4",
+    "alembic>=1,<2",
+]
 
 [dependency-groups]
 dev = ["jupyterlab", "ipykernel", "nbformat", "nbclient", "pytest", "ruff"]
@@ -15,6 +23,7 @@ build-backend = "hatchling.build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["integration: requires a disposable local PostgreSQL database"]
 
 [tool.ruff]
 target-version = "py311"

@@ -8,4 +8,7 @@
 
 Each phase requires verified outputs and documented limitations before proceeding. Dates, results, and later-phase implementations are not established.
 
-Phase 1 passes for the public profile at v0.2.0. Phase 2 may be reviewed separately, starting with relational design for UCI monthly history and original synthetic lending.
+Phase 1 passes for the public profile at v0.2.0. Phase 2 builds a local PostgreSQL foundation for UCI monthly history and original synthetic lending.
+
+Phase 2 establishes local PostgreSQL migrations, ETL, validation and descriptive
+SQL. Phase 3 analytics requires a separate review and authorization.
