@@ -8,9 +8,10 @@ from dashboard.services.data_provider import MODES, DataUnavailable, load, setti
 
 
 def heading(section, title, description):
-    st.html(f'<p class="cred-kicker">{html.escape(section)}</p>')
-    st.title(title)
-    st.write(description)
+    with st.container(key=f"cred_page_header_{title.lower().replace(' ', '_')}"):
+        st.html(f'<p class="cred-kicker">{html.escape(section)}</p>')
+        st.title(title)
+        st.write(description)
 
 
 def mode():

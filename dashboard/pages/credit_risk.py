@@ -89,8 +89,8 @@ def render():
             color="Direction",
             orientation="h",
             color_discrete_map={
-                "Raises raw score": "#C17A31",
-                "Lowers raw score": "#12847F",
+                "Raises raw score": "#B95C35",
+                "Lowers raw score": "#8C414C",
             },
             labels={"Contribution": result["units"]},
             title="Local TreeSHAP | strongest signed contributions",

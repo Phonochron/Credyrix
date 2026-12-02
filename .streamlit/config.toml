@@ -1,17 +1,23 @@
 [theme]
 font = "sans serif"
+baseRadius = "0.75rem"
+chartCategoricalColors = ["#B95C35", "#8C414C", "#CF8A32", "#735D4C", "#D46D5D", "#A08565"]
+chartSequentialColors = ["#FFF1DF", "#F2C490", "#D78751", "#AB4D32", "#682A26"]
+blueColor = "#AD6642"
+greenColor = "#8B6349"
+violetColor = "#A64B48"
 
 [theme.light]
-primaryColor = "#08736D"
-backgroundColor = "#F8FAFC"
-secondaryBackgroundColor = "#E9EFF5"
-textColor = "#14253B"
+primaryColor = "#A54729"
+backgroundColor = "#FAF4EC"
+secondaryBackgroundColor = "#F0E2D2"
+textColor = "#33241F"
 
 [theme.dark]
-primaryColor = "#6CD5C8"
-backgroundColor = "#111D2C"
-secondaryBackgroundColor = "#1B2B40"
-textColor = "#EEF5FC"
+primaryColor = "#F3A77D"
+backgroundColor = "#231A17"
+secondaryBackgroundColor = "#342620"
+textColor = "#F8EBDD"
 
 [browser]
 gatherUsageStats = false

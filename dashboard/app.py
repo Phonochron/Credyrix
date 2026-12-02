@@ -3,6 +3,7 @@
 import streamlit as st
 
 from credyrix.config import PROJECT_ROOT
+from credyrix.database.connection import database_url
 from dashboard.components.navigation import navigation
 from dashboard.services.data_provider import MODES, settings
 
@@ -14,14 +15,27 @@ st.set_page_config(
 st.html(PROJECT_ROOT / "dashboard/assets/styles.css")
 
 with st.sidebar:
-    st.markdown("## Credyrix")
-    st.caption("FINANCIAL INTELLIGENCE WORKSPACE")
+    st.html(
+        '<div class="cred-brand"><span aria-hidden="true">C</span>'
+        "<div><strong>Credyrix</strong><small>Lending intelligence</small></div></div>"
+    )
+    st.markdown("#### Data source")
+    try:
+        database_url()
+    except ValueError:
+        modes = ["snapshot"]
+        st.caption(
+            "PostgreSQL is unavailable until a database connection is configured."
+        )
+    else:
+        modes = list(MODES)
     selected_mode = st.radio(
         "Data mode",
-        list(MODES),
+        modes,
         format_func=MODES.__getitem__,
-        index=list(MODES).index(settings()["default_mode"]),
+        index=modes.index(settings()["default_mode"]) if len(modes) > 1 else 0,
         key="active_data_mode",
+        help="Use the verified snapshot for a quick overview, or PostgreSQL for detailed filters.",
     )
     st.caption("Educational analysis only")
 st.session_state["dashboard_mode"] = selected_mode

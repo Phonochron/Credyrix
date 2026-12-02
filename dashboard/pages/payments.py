@@ -107,7 +107,7 @@ def render():
                     x=[str(int(code)) for code in matrix.columns],
                     y=[str(int(code)) for code in matrix.index],
                     aspect="auto",
-                    color_continuous_scale="Teal",
+                    color_continuous_scale="Oranges",
                     title="Contiguous repayment transitions | counts",
                     labels={
                         "x": "Current-month code",

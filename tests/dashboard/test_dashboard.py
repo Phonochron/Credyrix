@@ -38,13 +38,15 @@ def test_snapshot_page_renders(name, title, monkeypatch, tmp_path):
         assert "Inference is disabled" in page.warning[0].value
 
 
-def test_entry_renders_verified_mode():
+def test_entry_renders_verified_mode(monkeypatch):
+    monkeypatch.delenv("CREDYRIX_DATABASE_URL", raising=False)
     page = AppTest.from_file(
         PROJECT_ROOT / "dashboard/app.py", default_timeout=45
     ).run()
     assert not page.exception
     assert page.title[0].value == PAGES["overview"]
     assert any("Verified snapshot" in item.value for item in page.caption)
+    assert page.radio(key="active_data_mode").options == ["Verified snapshot"]
 
 
 def test_mode_never_falls_back(monkeypatch):

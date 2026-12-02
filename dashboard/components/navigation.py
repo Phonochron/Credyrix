@@ -2,12 +2,18 @@
 
 import streamlit as st
 
+from dashboard.pages.overview import render as render_overview
+
+
+def overview():
+    render_overview(show_shortcuts=True)
+
 
 def navigation():
     groups = {
         "Workspace": [
             st.Page(
-                "pages/overview.py",
+                overview,
                 title="Executive overview",
                 icon=":material/space_dashboard:",
                 default=True,

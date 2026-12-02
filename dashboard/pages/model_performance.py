@@ -136,7 +136,7 @@ def render():
                     "y": "Observed UCI label",
                     "color": "Clients",
                 },
-                color_continuous_scale="Teal",
+                color_continuous_scale="Oranges",
             )
         )
         for key, x, y, title in (

@@ -11,7 +11,7 @@ from dashboard.services.data_provider import DataUnavailable
 from dashboard.services.model_service import reference
 
 
-def render():
+def render(*, show_shortcuts=False):
     heading(
         "Portfolio briefing",
         "Executive overview",
@@ -41,6 +41,11 @@ def render():
             "Median over UCI clients.",
         ),
     )
+    if show_shortcuts:
+        portfolio, payments, risk = st.columns(3)
+        portfolio.page_link("pages/portfolio.py", label="Explore portfolio")
+        payments.page_link("pages/payments.py", label="Inspect payment trends")
+        risk.page_link("pages/credit_risk.py", label="Open credit risk demo")
     left, right = st.columns([3, 2], gap="large")
     with left:
         outcome = pd.DataFrame(
@@ -59,7 +64,7 @@ def render():
                 y="Clients",
                 text_auto=",",
                 color_discrete_sequence=PALETTE,
-                title="Observed next-month outcomes | labeled UCI clients",
+                title="Next-month default outcomes",
             )
         )
     with right:

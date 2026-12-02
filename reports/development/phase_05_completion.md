@@ -90,3 +90,22 @@ Ready for Phase 6 review under separate authorization. Results are historical
 and educational, the simulation is independent, and the model lacks
 external validation. The dashboard was verified locally in Chrome.
 Cloud and cross-browser performance were outside this phase.
+
+## Dashboard usability update
+
+The dashboard now uses warm colors in light and dark themes, a textured
+background, and direct links from Overview to the portfolio, payment trends,
+and credit risk demo. Charts have clearer styling and can be exported as
+PNG. Page and chart entrances take about 300 ms, and interactive controls
+use 180 ms transitions. Both respect the browser's reduced-motion setting.
+
+Payments and Model Performance use Plotly's built-in orange heatmap scale.
+The sidebar offers PostgreSQL only when its connection URL is configured
+and valid. Verified snapshot remains the default. The development database
+was checked through the dashboard provider and the Streamlit Overview page.
+The portfolio summary matched the snapshot: 30,000 clients, 6,636 observed
+defaults, and 180,000 monthly records. The local model passed its checksum
+check and returned a 4.085% estimate for the invented test scenario.
+
+Ruff and 14 dashboard tests passed. Browser visual review and cloud deployment
+were outside the verification scope of this update.
