@@ -30,3 +30,7 @@ Notebook 13 validates the dashboard against the real approved PostgreSQL
 snapshot and the verified frozen model. Configure the environment as described
 in the [dashboard guide](../docs/DASHBOARD_GUIDE.md) and run
 `uv run python -m scripts.execute_dashboard_notebook`.
+
+Phase 6 reporting uses notebooks 14 and 15. Execute them with
+`uv run python -m scripts.execute_reporting_notebooks` after installing the
+Credyrix kernel for this environment.

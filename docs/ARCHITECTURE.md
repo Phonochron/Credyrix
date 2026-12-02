@@ -38,3 +38,9 @@ The Streamlit application consumes aggregate services over a read-only
 PostgreSQL transaction or the explicitly selected checksum-verified local
 snapshot. Frozen model evidence and optional trusted local inference are
 independent of analytical filters. See [dashboard guide](DASHBOARD_GUIDE.md).
+
+## Phase 6 reporting
+
+The reporting service reuses explicit dashboard providers and analytics.
+The reporting package owns table definitions, validation, serialization,
+Excel construction, and checksums. The CLI and Streamlit page share that service.

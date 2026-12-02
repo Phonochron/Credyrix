@@ -1,0 +1,2 @@
+# Preserve the approved byte fingerprints for generated public CSVs.
+/data/processed/uci_public_demo/*.csv text eol=lf

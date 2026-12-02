@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add six aggregate report types, a Reporting Center, and Excel, CSV, and JSON downloads.
+- Add versioned BI exports and a four-page Looker Studio setup for the approved public profile.
+
 ## 0.6.0
 
 - Add the eight-page Streamlit financial intelligence workspace with verified snapshot and PostgreSQL modes.

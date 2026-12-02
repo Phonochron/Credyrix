@@ -90,3 +90,8 @@ and the frozen artifact, then run
 `reports/development/phase_05_completion.md` records measured results.
 Future hosting may use Streamlit Community Cloud with Neon and separately
 managed read-only secrets. This phase is local only.
+
+## Reporting Center
+
+Preview an approved aggregate scope, generate a workbook or data export, and
+download its checksum manifest. See [reporting guide](REPORTING_GUIDE.md).

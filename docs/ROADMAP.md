@@ -22,3 +22,5 @@ Phase 5 interface or deployment work requires a separate decision.
 
 Phase 5 implements and verifies the local dashboard. Hosted deployments,
 Excel reporting and other Phase 6 scope require separate review.
+Phase 6 adds aggregate Excel reporting and BI exports. The release version and
+Phase 7 remain gated on recorded verification and external BI acceptance.

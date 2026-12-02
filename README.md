@@ -1,5 +1,8 @@
 # Credyrix: Lending Portfolio Intelligence System
 
+The Phase 6 development branch adds a Reporting Center and CLI exports.
+See the [reporting guide](docs/REPORTING_GUIDE.md) and [BI setup](docs/BI_INTEGRATION.md).
+
 Credyrix is an educational analytics and decision-support project for exploring consumer credit. Its public demo profile is based on UCI credit-card observations and a separate original synthetic lending example.
 
 Install Python 3.11 and uv, then run `uv sync --locked`. Place the official UCI CSV in the path specified by the dataset card. From the project root:

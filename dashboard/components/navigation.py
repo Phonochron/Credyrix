@@ -53,6 +53,11 @@ def navigation():
         ],
         "Trust": [
             st.Page(
+                "pages/reporting_center.py",
+                title="Reporting center",
+                icon=":material/summarize:",
+            ),
+            st.Page(
                 "pages/data_governance.py",
                 title="Data governance",
                 icon=":material/shield:",

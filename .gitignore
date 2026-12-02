@@ -40,5 +40,6 @@ reports/development/phase_01_completion.md
 reports/development/phase_01_remediation.md
 
 # Local database and ETL logs
+/reports/generated/
 .pgdata/
 *.etl.jsonl
