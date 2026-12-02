@@ -21,5 +21,7 @@ records. Empty measures mean unavailable or undefined. Keep them as null in
 BI, especially for a zero denominator. Every run identifies the verified source
 version and credits I-Cheng Yeh and CC BY 4.0. See [data licenses](DATA_LICENSES.md).
 
-See the [Looker Studio setup](../bi/looker_studio/README.md) for manual account
-steps. External creation and verification require authorization.
+See the [Looker Studio setup](../bi/looker_studio/README.md) for optional
+future account setup. The portfolio release includes the validated aggregate
+exports and configuration guide. Creating and verifying a live report
+requires separate authorization.

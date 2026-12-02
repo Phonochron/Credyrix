@@ -1,9 +1,13 @@
 # Phase 6 completion
 
-**Overall status: INCOMPLETE.** Reporting and BI exports are implemented and
-verified locally. The browser visual gate is outstanding, so the strict core
-TECHNICAL PASS is pending. A live Looker Studio report has not been created or
-verified. The package remains at v0.6.0.
+**Overall status: PASS WITH DEFERRED MANUAL BROWSER VERIFICATION.**
+Phase 6 is accepted at v0.7.0. Reporting and BI exports are verified locally.
+The manual Reporting Center browser check is deferred to Phase 7.
+
+The revised release accepts independent formula validation and defers
+live Looker Studio creation. Phase 6.1 reverified the 54-test baseline and
+executed both reporting notebooks. See the
+[verification record](phase_06_verification.md) for current evidence.
 
 ## Baseline
 
@@ -51,10 +55,9 @@ sync passed with OpenPyXL 3.1.5. Ruff lint and format checks passed.
 
 The workbook reload checks worksheet order, values and formula references.
 Python independently computed the authoritative default share and the expected
-spreadsheet check, 6,636 / 30,000 = 22.12%. Microsoft Excel automation could
-not start in this session (COM error 80080005). No spreadsheet-engine
-recalculation result was recorded. CSV exports are deterministic for a given
-provider and scope. XLSX comparisons check worksheet values and formulas.
+spreadsheet check, 6,636 / 30,000 = 22.12%. Native Excel recalculation is
+unverified for the revised release. CSV exports are deterministic for a
+given provider and scope. XLSX comparisons check worksheet values and formulas.
 Byte-for-byte XLSX determinism is outside the guarantee.
 
 Both reporting notebooks ran in separate clean Credyrix kernels. The CLI
@@ -84,7 +87,7 @@ The audit matched all 179 allowed paths, verified checksums for 26 local
 outputs, and matched the frozen local model against its approved checksum.
 Git now preserves LF for the five pinned processed CSVs on Windows.
 
-Before Phase 7, complete the visual browser matrix and have an authorized
-user connect the aggregate export to Google Sheets and Looker Studio.
-Compare the live report to the manifest and record its URL and captures
-before accepting v0.7.0.
+Phase 7 is ready for separate authorization. Its manual browser checks cover
+report generation and actual downloads, desktop and mobile layouts, both
+themes, and regression checks for confirmed defects. Live Looker Studio
+report creation is optional.

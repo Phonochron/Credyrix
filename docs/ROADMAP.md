@@ -22,5 +22,14 @@ Phase 5 interface or deployment work requires a separate decision.
 
 Phase 5 implements and verifies the local dashboard. Hosted deployments,
 Excel reporting and other Phase 6 scope require separate review.
-Phase 6 adds aggregate Excel reporting and BI exports. The release version and
-Phase 7 remain gated on recorded verification and external BI acceptance.
+
+Phase 6 (v0.7.0) adds aggregate Excel reporting, BI exports and a Reporting
+Center. The portfolio release is accepted with deferred manual browser
+verification after independent formula validation, regression checks and
+the publication audit passed. Looker Studio report creation is optional
+future work.
+
+Phase 7 is ready for separate authorization. It includes the real-browser
+Reporting Center smoke test, report generation and download verification,
+desktop and mobile inspection in light and dark themes, and regression
+checks for confirmed defects.

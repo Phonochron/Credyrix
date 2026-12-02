@@ -8,8 +8,10 @@ Customer Portfolio,customer_segments,observed_default_share,SUM(outcomes_1)/SUM(
 Payment Performance,monthly_payment_metrics,rows,SUM across dates,client-months
 Payment Performance,monthly_payment_metrics,positive_status_share,SUM(positive_status_rows)/SUM(known_status),ratio
 Payment Performance,monthly_payment_metrics,bill_ntd_median,Show by individual month,NTD
+Payment Performance,monthly_payment_metrics,paid_ntd_median,Show by individual month,NTD
 Payment Performance,repayment_status_distribution,rows,SUM by month and recorded code,client-months
 Synthetic Operations,synthetic_lending_metrics,loans,One cutoff,loans
+Synthetic Operations,synthetic_lending_metrics,recorded_payments,One cutoff,payments
 Synthetic Operations,synthetic_lending_metrics,collection_rate,SUM(credited_due_cents)/SUM(due_cents) within one run,ratio
 Synthetic Operations,synthetic_lending_metrics,overdue_schedules,One cutoff,schedules
 Synthetic Operations,synthetic_lending_metrics,overdue_remaining_due_cents,One cutoff,synthetic cents

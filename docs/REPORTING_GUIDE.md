@@ -1,8 +1,8 @@
 # Phase 6 reporting guide
 
 Reports reuse the verified Streamlit providers. The workbook includes approved
-aggregates, scope, provenance, definitions, and limitations. The package remains
-at v0.6.0 pending Phase 6 acceptance.
+aggregates, scope, provenance, definitions, and limitations. Phase 6 was
+accepted at v0.7.0 with manual browser verification deferred to Phase 7.
 
 ```powershell
 uv sync --locked
@@ -29,7 +29,8 @@ The executive workbook contains 12 sheets. Python-computed aggregates are
 authoritative. The Executive Summary check independently divides observed
 defaults by labeled clients in Excel, with a blank result for zero labels.
 OpenPyXL reload validates the formula text and references and Python verifies
-the expected result. OpenPyXL does not execute Excel formulas. Snapshot
+the expected result. This independent check satisfies the revised release
+criteria. Native Excel recalculation is unverified for this release. Snapshot
 statistics reproduce only the H4 contrast disclosed in the pinned snapshot.
 PostgreSQL computes all four predeclared contrasts through the existing
 analytics engine.

@@ -109,6 +109,7 @@
     "reports/development/phase_04_completion.md",
     "reports/development/phase_05_completion.md",
     "reports/development/phase_06_completion.md",
+    "reports/development/phase_06_verification.md",
     "reports/model/uci_internal_validation.json",
     "requirements.txt",
     "scripts/build_dashboard_snapshot.py",

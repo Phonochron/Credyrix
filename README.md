@@ -1,7 +1,10 @@
 # Credyrix: Lending Portfolio Intelligence System
 
-The Phase 6 development branch adds a Reporting Center and CLI exports.
-See the [reporting guide](docs/REPORTING_GUIDE.md) and [BI setup](docs/BI_INTEGRATION.md).
+Phase 6 (v0.7.0) adds a Reporting Center, six report types, a 12-sheet
+executive workbook, and BI-ready exports. Phase 6 is accepted as
+**PASS WITH DEFERRED MANUAL BROWSER VERIFICATION**. The manual Reporting
+Center browser check is scheduled for Phase 7.
+See the [reporting guide](docs/REPORTING_GUIDE.md) and [optional BI setup](docs/BI_INTEGRATION.md).
 
 Credyrix is an educational analytics and decision-support project for exploring consumer credit. Its public demo profile is based on UCI credit-card observations and a separate original synthetic lending example.
 

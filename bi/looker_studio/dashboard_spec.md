@@ -10,3 +10,17 @@
 Add UCI source attribution and historical limitations to the three UCI pages.
 Show the synthetic label and independent population on the fourth. Do not
 average source ratios or join across the two profiles.
+
+For each calculated rate, create a chart field that divides the summed
+numerator by the summed denominator. Use the mappings in
+[`metric_mapping.csv`](metric_mapping.csv). A zero denominator should display
+as unavailable. For the Customer Portfolio page, keep exactly one
+`dimension` selected before totaling across segments. For Payment Performance,
+use `month` as the date range dimension for both payment sources, restricted
+to April through September 2005. Display NTD for bill, payment, and
+credit-limit measures and synthetic cents for outstanding balances.
+
+Label all four pages as educational. On UCI pages, show the historical
+population and credit I-Cheng Yeh and the UCI Default of Credit Card Clients
+dataset under CC BY 4.0. On Synthetic Operations, display the independent
+simulation population and cutoff date.

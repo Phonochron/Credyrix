@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
 - Add six aggregate report types, a Reporting Center, and Excel, CSV, and JSON downloads.
-- Add versioned BI exports and a four-page Looker Studio setup for the approved public profile.
+- Add versioned BI exports and optional configuration instructions for four Looker Studio pages.
+- Accept independent Excel formula validation for the portfolio release. Native Excel recalculation is unverified.
+- Accept Phase 6 with manual Reporting Center browser verification deferred to Phase 7.
 
 ## 0.6.0
 
