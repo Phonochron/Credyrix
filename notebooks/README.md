@@ -34,3 +34,9 @@ in the [dashboard guide](../docs/DASHBOARD_GUIDE.md) and run
 Phase 6 reporting uses notebooks 14 and 15. Execute them with
 `uv run python -m scripts.execute_reporting_notebooks` after installing the
 Credyrix kernel for this environment.
+
+Notebook 16 validates the real PostgreSQL, snapshot, workbook, BI and
+frozen-model integration. Run
+`uv run python -m scripts.execute_system_integration_notebook` after
+configuring PostgreSQL and the trusted artifact root. See
+[Testing guide](../docs/TESTING_GUIDE.md).

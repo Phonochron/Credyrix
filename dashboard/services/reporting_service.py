@@ -1,10 +1,10 @@
 """Collect reporting scopes from the verified dashboard providers."""
 
 from datetime import date
-from importlib.metadata import version
 
 import yaml
 
+from credyrix import __version__
 from credyrix.config import PROJECT_ROOT
 from credyrix.reporting.excel import write_workbook
 from credyrix.reporting.exports import csv_files, json_bytes, zip_bytes
@@ -113,7 +113,7 @@ def report_data(mode, report, *, months=None, limits=None, loan_scope=None):
         synthetic = filtered_lending(database_revision(), loan_scope)
     metadata = {
         "report": report,
-        "report_version": version("credyrix"),
+        "report_version": __version__,
         "schema_version": config["schema_version"],
         "source_mode": mode,
         "source_version": settings()["snapshot_version"],

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- Verify public ETL, dashboard providers, frozen inference and report exports end to end.
+- Make the Streamlit entrypoint work in a runtime-only checkout and prepare CI to exercise real PostgreSQL.
+- Accept Phase 7 with manual browser verification deferred to Phase 8. Remote CI and Linux runtime compatibility remain unverified.
+
 ## 0.7.0
 
 - Add six aggregate report types, a Reporting Center, and Excel, CSV, and JSON downloads.

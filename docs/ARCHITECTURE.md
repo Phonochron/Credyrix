@@ -44,3 +44,7 @@ independent of analytical filters. See [dashboard guide](DASHBOARD_GUIDE.md).
 The reporting service reuses explicit dashboard providers and analytics.
 The reporting package owns table definitions, validation, serialization,
 Excel construction, and checksums. The CLI and Streamlit page share that service.
+
+Phase 7 validates the full public ETL-to-report flow in a separate local
+database. Streamlit can import the checkout directly in a dependencies-only
+environment. See [deployment readiness](DEPLOYMENT_READINESS.md).

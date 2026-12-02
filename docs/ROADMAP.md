@@ -29,7 +29,12 @@ verification after independent formula validation, regression checks and
 the publication audit passed. Looker Studio report creation is optional
 future work.
 
-Phase 7 is ready for separate authorization. It includes the real-browser
-Reporting Center smoke test, report generation and download verification,
-desktop and mobile inspection in light and dark themes, and regression
-checks for confirmed defects.
+Phase 7 (v0.8.0) is accepted with deferred manual browser verification.
+The local integration, deployment preparation and publication audit passed.
+Phase 8 requires separate authorization.
+
+Before public release, Phase 8 must verify hosted startup and Linux
+runtime, remote GitHub Actions with PostgreSQL tests, desktop and mobile
+layouts in both themes, actual report generation and downloads, frozen
+model deployment and inference, hosted PostgreSQL and snapshot parity,
+and secure deployment configuration.

@@ -3,6 +3,23 @@ on: [push, pull_request]
 jobs:
   checks:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: credyrix_ci
+          POSTGRES_DB: credyrix_ci
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U credyrix_ci -d credyrix_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      CREDYRIX_DATABASE_URL: postgresql+psycopg://credyrix_ci@127.0.0.1:5432/credyrix_ci
+      CREDYRIX_TEST_DATABASE_URL: postgresql+psycopg://credyrix_ci@127.0.0.1:5432/credyrix_phase02_test
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -10,4 +27,15 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run pytest -q
+      - name: Prepare disposable PostgreSQL databases
+        run: |
+          uv run --no-sync python - <<'PY'
+          from credyrix.database.connection import database
+
+          with database() as engine, engine.connect() as connection:
+              connection.execution_options(isolation_level="AUTOCOMMIT")
+              connection.exec_driver_sql("CREATE DATABASE credyrix_phase02_test")
+          PY
+          uv run --no-sync alembic upgrade head
+          uv run --no-sync python -m scripts.run_etl --profile uci_public_demo
+      - run: uv run --no-sync pytest -q
