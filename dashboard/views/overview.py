@@ -51,20 +51,20 @@ def render(*, show_shortcuts=False):
             data_step, analysis_step, report_step = st.columns(3)
             with data_step:
                 st.write("**Check the source**")
-                st.page_link("pages/data_governance.py", label="Review data quality")
+                st.page_link("views/data_governance.py", label="Review data quality")
             with analysis_step:
                 st.write("**Explore findings**")
-                st.page_link("pages/portfolio.py", label="Explore credit card data")
-                st.page_link("pages/payments.py", label="See payment trends")
-                st.page_link("pages/business_insights.py", label="Read key findings")
+                st.page_link("views/portfolio.py", label="Explore credit card data")
+                st.page_link("views/payments.py", label="See payment trends")
+                st.page_link("views/business_insights.py", label="Read key findings")
             with report_step:
                 st.write("**Test and share**")
                 st.page_link(
-                    "pages/lending_operations.py", label="Explore simulated loans"
+                    "views/lending_operations.py", label="Explore simulated loans"
                 )
-                st.page_link("pages/credit_risk.py", label="Try the credit risk demo")
-                st.page_link("pages/model_performance.py", label="Review model results")
-                st.page_link("pages/reporting_center.py", label="Create a report")
+                st.page_link("views/credit_risk.py", label="Try the credit risk demo")
+                st.page_link("views/model_performance.py", label="Review model results")
+                st.page_link("views/reporting_center.py", label="Create a report")
     left, right = st.columns([3, 2], gap="large")
     with left:
         outcome = pd.DataFrame(

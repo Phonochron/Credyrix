@@ -7,7 +7,7 @@ from credyrix.config import PROJECT_ROOT
 
 def test_reporting_center_download():
     page = AppTest.from_file(
-        PROJECT_ROOT / "dashboard/pages/reporting_center.py", default_timeout=45
+        PROJECT_ROOT / "dashboard/views/reporting_center.py", default_timeout=45
     ).run()
     assert not page.exception
     assert not page.error
@@ -24,7 +24,7 @@ def test_generation_failure_clears_download_and_allows_retry(monkeypatch):
     from dashboard.services import reporting_service
 
     page = AppTest.from_file(
-        PROJECT_ROOT / "dashboard/pages/reporting_center.py", default_timeout=45
+        PROJECT_ROOT / "dashboard/views/reporting_center.py", default_timeout=45
     ).run()
     page.button[0].click().run()
     assert page.get("download_button")

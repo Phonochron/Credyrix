@@ -8,8 +8,10 @@ import streamlit as st
 # A runtime-only install has dependencies but no editable Credyrix package.
 checkout = Path(__file__).resolve().parents[1]
 for import_root in (checkout, checkout / "src"):
-    if str(import_root) not in sys.path:
-        sys.path.insert(0, str(import_root))
+    path = str(import_root)
+    if path in sys.path:
+        sys.path.remove(path)
+    sys.path.insert(0, path)
 
 from credyrix.config import PROJECT_ROOT
 from credyrix.database.connection import database_url

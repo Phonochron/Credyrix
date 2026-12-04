@@ -29,7 +29,7 @@ PAGES = {
 def test_snapshot_page_renders(name, title, monkeypatch, tmp_path):
     monkeypatch.setenv("CREDYRIX_DASHBOARD_MODEL_ROOT", str(tmp_path))
     page = AppTest.from_file(
-        PROJECT_ROOT / f"dashboard/pages/{name}.py", default_timeout=45
+        PROJECT_ROOT / f"dashboard/views/{name}.py", default_timeout=45
     ).run()
     assert not page.exception
     assert not page.error
@@ -47,6 +47,24 @@ def test_entry_renders_verified_mode(monkeypatch):
     assert page.title[0].value == PAGES["overview"]
     assert any("Saved data" in item.value for item in page.caption)
     assert page.radio(key="active_data_mode").options == ["Saved data"]
+
+
+@pytest.mark.parametrize(
+    ("path", "title"),
+    [
+        ("views/business_insights.py", "Business insights"),
+        ("views/credit_risk.py", "Credit risk demo"),
+        ("views/reporting_center.py", "Reporting center"),
+    ],
+)
+def test_navigation_from_entrypoint(path, title, monkeypatch):
+    monkeypatch.delenv("CREDYRIX_DATABASE_URL", raising=False)
+    page = AppTest.from_file(
+        PROJECT_ROOT / "dashboard/app.py", default_timeout=45
+    ).run()
+    page.switch_page(path).run()
+    assert not page.exception
+    assert page.title[0].value == title
 
 
 def test_mode_never_falls_back(monkeypatch):

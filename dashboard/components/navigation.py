@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from dashboard.pages.overview import render as render_overview
+from dashboard.views.overview import render as render_overview
 
 
 def overview():
@@ -19,46 +19,46 @@ def navigation():
                 default=True,
             ),
             st.Page(
-                "pages/portfolio.py",
+                "views/portfolio.py",
                 title="Credit card portfolio",
                 icon=":material/pie_chart:",
             ),
             st.Page(
-                "pages/payments.py",
+                "views/payments.py",
                 title="Payment trends",
                 icon=":material/calendar_month:",
             ),
             st.Page(
-                "pages/business_insights.py",
+                "views/business_insights.py",
                 title="Business insights",
                 icon=":material/lightbulb:",
             ),
         ],
         "Loans and risk": [
             st.Page(
-                "pages/lending_operations.py",
+                "views/lending_operations.py",
                 title="Loan simulation",
                 icon=":material/account_balance:",
             ),
             st.Page(
-                "pages/credit_risk.py",
+                "views/credit_risk.py",
                 title="Credit risk demo",
                 icon=":material/analytics:",
             ),
             st.Page(
-                "pages/model_performance.py",
+                "views/model_performance.py",
                 title="Model performance",
                 icon=":material/monitoring:",
             ),
         ],
         "Reports and data quality": [
             st.Page(
-                "pages/reporting_center.py",
+                "views/reporting_center.py",
                 title="Reporting center",
                 icon=":material/summarize:",
             ),
             st.Page(
-                "pages/data_governance.py",
+                "views/data_governance.py",
                 title="Data governance",
                 icon=":material/shield:",
             ),
