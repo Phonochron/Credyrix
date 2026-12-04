@@ -22,3 +22,24 @@ Phase 5 interface or deployment work requires a separate decision.
 
 Phase 5 implements and verifies the local dashboard. Hosted deployments,
 Excel reporting and other Phase 6 scope require separate review.
+
+Phase 6 (v0.7.0) adds aggregate Excel reporting, BI exports and a Reporting
+Center. The portfolio release is accepted with deferred manual browser
+verification after independent formula validation, regression checks and
+the publication audit passed. Looker Studio report creation is optional
+future work.
+
+Phase 7 (v0.8.0) is accepted with deferred manual browser verification.
+The local integration, deployment preparation and publication audit passed.
+Phase 8 requires separate authorization.
+
+Before public release, Phase 8 must verify hosted startup and Linux
+runtime, remote GitHub Actions with PostgreSQL tests, desktop and mobile
+layouts in both themes, actual report generation and downloads, frozen
+model deployment and inference, hosted PostgreSQL and snapshot parity,
+and secure deployment configuration.
+
+Phase 8 preparation is tracked in the
+[completion record](../reports/development/phase_08_completion.md).
+The v0.9.0 release requires verified hosted operation and an approved
+release decision.

@@ -130,3 +130,34 @@ def test_model_checksum_precedes_deserialization(tmp_path, monkeypatch):
     )
     with pytest.raises(ValueError, match="fingerprint"):
         model_service.cached_model(path, "0" * 64)
+
+
+def test_model_schema_mismatch_precedes_deserialization(tmp_path, monkeypatch):
+    from dashboard.services import model_service
+
+    metadata = tmp_path / "artifacts/experiments/model_freeze.json"
+    metadata.parent.mkdir(parents=True)
+    approved = model_service.reference()
+    metadata.write_text(
+        json.dumps(
+            {
+                **approved,
+                "schema": ["wrong_feature"],
+                "preprocessing": {
+                    "imputer": "training median",
+                    "steps": ["impute", "model"],
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        model_service, "inventory", lambda _: {"sha256": approved["model_sha256"]}
+    )
+    monkeypatch.setattr(
+        model_service,
+        "cached_model",
+        lambda *_: pytest.fail("incompatible model reached deserialization"),
+    )
+    with pytest.raises(DataUnavailable, match="verified local"):
+        trusted_model(tmp_path)

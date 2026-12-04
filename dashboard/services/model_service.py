@@ -5,6 +5,7 @@ import os
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import joblib
 import pandas as pd
@@ -15,6 +16,7 @@ from credyrix.features.engineering import CHRONOLOGICAL, FEATURES, build
 from credyrix.ingestion.source import inventory
 from credyrix.models.inference import predict_probability
 from dashboard.services.data_provider import DataUnavailable, settings, verified_json
+from dashboard.services.model_assets import FREEZE_SHA256, release_asset
 
 SCENARIOS = ("Regular recorded payments", "Repeated delayed-status codes")
 
@@ -52,12 +54,41 @@ def cached_model(path, expected_hash):
     return joblib.load(BytesIO(content))
 
 
+@st.cache_resource(max_entries=1, show_spinner=False)
+def release_model(model_id, freeze_id, model_hash, _token):
+    model = release_asset(model_id, _token, 94071, model_hash)
+    freeze = release_asset(freeze_id, _token, 2806, FREEZE_SHA256)
+    with TemporaryDirectory(prefix="credyrix-model-") as directory:
+        root = Path(directory)
+        for path, payload in (
+            (root / "artifacts/models/uci_phase04.joblib", model),
+            (root / "artifacts/experiments/model_freeze.json", freeze),
+        ):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(payload)
+        return trusted_model(root)
+
+
 def trusted_model(root=None):
-    base = Path(root or os.environ.get("CREDYRIX_DASHBOARD_MODEL_ROOT", PROJECT_ROOT))
+    configured_root = os.environ.get("CREDYRIX_DASHBOARD_MODEL_ROOT")
+    base = Path(root or configured_root or PROJECT_ROOT)
     path = base / "artifacts/models/uci_phase04.joblib"
     metadata = base / "artifacts/experiments/model_freeze.json"
     try:
         approved = reference()
+        if (
+            root is None
+            and not configured_root
+            and not path.exists()
+            and not metadata.exists()
+        ):
+            model_id = os.environ.get("CREDYRIX_MODEL_ASSET_ID")
+            freeze_id = os.environ.get("CREDYRIX_FREEZE_ASSET_ID")
+            token = os.environ.get("CREDYRIX_GITHUB_ASSET_TOKEN")
+            if model_id and freeze_id and token:
+                return release_model(
+                    model_id, freeze_id, approved["model_sha256"], token
+                )
         freeze = json.loads(metadata.read_text(encoding="utf-8"))
         for key in (
             "model_sha256",
@@ -88,7 +119,7 @@ def trusted_model(root=None):
         return artifact
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise DataUnavailable(
-            "Inference is disabled. A verified local Phase 4 artifact is required."
+            "Inference is disabled. A verified local or approved hosted Phase 4 artifact is required."
         ) from error
 
 

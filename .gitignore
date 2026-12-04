@@ -3,6 +3,7 @@
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
 # Data and generated artifacts
 data/raw/*
 data/interim/*
@@ -40,5 +41,6 @@ reports/development/phase_01_completion.md
 reports/development/phase_01_remediation.md
 
 # Local database and ETL logs
+/reports/generated/
 .pgdata/
 *.etl.jsonl

@@ -1,6 +1,6 @@
 [project]
 name = "credyrix"
-version = "0.6.0"
+version = "0.8.0"
 description = "Lending portfolio intelligence foundation"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
@@ -21,6 +21,7 @@ dependencies = [
     "pyyaml>=6,<7",
     "streamlit>=1.55,<2",
     "plotly>=6,<7",
+    "openpyxl>=3.1,<4",
 ]
 
 [dependency-groups]

@@ -38,3 +38,17 @@ The Streamlit application consumes aggregate services over a read-only
 PostgreSQL transaction or the explicitly selected checksum-verified local
 snapshot. Frozen model evidence and optional trusted local inference are
 independent of analytical filters. See [dashboard guide](DASHBOARD_GUIDE.md).
+
+## Phase 6 reporting
+
+The reporting service reuses explicit dashboard providers and analytics.
+The reporting package owns table definitions, validation, serialization,
+Excel construction, and checksums. The CLI and Streamlit page share that service.
+
+Phase 7 validates the full public ETL-to-report flow in a separate local
+database. Streamlit can import the checkout directly in a dependencies-only
+environment. See [deployment readiness](DEPLOYMENT_READINESS.md).
+
+Phase 8 prepares private Streamlit staging with separate Neon migration
+and runtime access. The hosted model loader verifies approved asset bytes
+before loading. See [deployment guide](DEPLOYMENT_GUIDE.md).

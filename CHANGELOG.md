@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+- Prepare read-only Neon access and pinned private model retrieval.
+- Add the staging guide, cloud validation notebook and a Linux startup CI check.
+
+## 0.8.0
+
+- Verify public ETL, dashboard providers, frozen inference and report exports end to end.
+- Make the Streamlit entrypoint work in a runtime-only checkout and prepare CI to exercise real PostgreSQL.
+- Accept Phase 7 with manual browser verification deferred to Phase 8. Remote CI and Linux runtime compatibility remain unverified.
+
+## 0.7.0
+
+- Add six aggregate report types, a Reporting Center, and Excel, CSV, and JSON downloads.
+- Add versioned BI exports and optional configuration instructions for four Looker Studio pages.
+- Accept independent Excel formula validation for the portfolio release. Native Excel recalculation is unverified.
+- Accept Phase 6 with manual Reporting Center browser verification deferred to Phase 7.
+
 ## 0.6.0
 
 - Add the eight-page Streamlit financial intelligence workspace with verified snapshot and PostgreSQL modes.
