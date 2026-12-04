@@ -10,6 +10,10 @@ CDN_HOSTS = {"release-assets.githubusercontent.com", "objects.githubusercontent.
 FREEZE_SHA256 = "7e0d41c443cc18abbcbccac1ecf888326f96ee5369bf743e32b0df48c32be4c9"
 
 
+class ModelAssetError(ValueError):
+    """A safe, actionable model delivery failure."""
+
+
 def request_asset(host, path, headers, size, allow_redirect=False):
     connection = HTTPSConnection(host, timeout=8)
     try:
@@ -30,7 +34,11 @@ def request_asset(host, path, headers, size, allow_redirect=False):
                 )
                 return request_asset(location.hostname, target, {}, size)
             if response.status != 200:
-                raise ValueError("Artifact download failed.")
+                if response.status in (401, 403, 404):
+                    raise ModelAssetError(
+                        "GitHub could not authorize access to the model. Check the token's repository access and Contents read permission."
+                    )
+                raise ModelAssetError("GitHub model download failed. Please try again.")
             return response.read(size + 1)
     finally:
         connection.close()
@@ -51,8 +59,12 @@ def release_asset(asset_id, token, size, expected_hash):
             size,
             allow_redirect=True,
         )
+    except ModelAssetError:
+        raise
     except (OSError, HTTPException, ValueError):
-        raise ValueError("Approved artifact is unavailable.") from None
+        raise ModelAssetError(
+            "Could not securely download the model. Please try again."
+        ) from None
     if len(content) != size or sha256(content).hexdigest() != expected_hash:
-        raise ValueError("Downloaded artifact failed verification.")
+        raise ModelAssetError("Downloaded model did not pass integrity verification.")
     return content

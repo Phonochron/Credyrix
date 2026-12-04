@@ -16,7 +16,11 @@ from credyrix.features.engineering import CHRONOLOGICAL, FEATURES, build
 from credyrix.ingestion.source import inventory
 from credyrix.models.inference import predict_probability
 from dashboard.services.data_provider import DataUnavailable, settings, verified_json
-from dashboard.services.model_assets import FREEZE_SHA256, release_asset
+from dashboard.services.model_assets import (
+    FREEZE_SHA256,
+    ModelAssetError,
+    release_asset,
+)
 
 SCENARIOS = ("Regular recorded payments", "Repeated delayed-status codes")
 
@@ -89,6 +93,9 @@ def trusted_model(root=None):
                 return release_model(
                     model_id, freeze_id, approved["model_sha256"], token
                 )
+            raise DataUnavailable(
+                "Model access is not configured. Add both model asset IDs and the GitHub read-only token to the app's Secrets."
+            )
         freeze = json.loads(metadata.read_text(encoding="utf-8"))
         for key in (
             "model_sha256",
@@ -117,6 +124,8 @@ def trusted_model(root=None):
         ):
             raise ValueError("Frozen model configuration mismatch.")
         return artifact
+    except ModelAssetError as error:
+        raise DataUnavailable(str(error)) from None
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise DataUnavailable(
             "Inference is disabled. A verified local or approved hosted credit risk model is required."

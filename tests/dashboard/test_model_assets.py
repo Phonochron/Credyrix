@@ -67,3 +67,25 @@ def test_invalid_asset_id_cannot_reach_network(monkeypatch):
     )
     with pytest.raises(ValueError, match="asset ID"):
         model_assets.release_asset("123/other", "fixture", 5, "unused")
+
+
+@pytest.mark.parametrize("status", [401, 403, 404])
+def test_private_release_access_failure_is_actionable_and_safe(monkeypatch, status):
+    class HTTPS:
+        def __init__(self, host, timeout):
+            pass
+
+        def request(self, method, path, headers):
+            pass
+
+        def getresponse(self):
+            return Response(status)
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(model_assets, "HTTPSConnection", HTTPS)
+    with pytest.raises(model_assets.ModelAssetError) as caught:
+        model_assets.release_asset("123", "secret-fixture", 5, "unused")
+    assert "repository access" in str(caught.value)
+    assert "secret-fixture" not in str(caught.value)
