@@ -3,6 +3,9 @@
 Phase 7 verifies the local v0.8.0 deployment candidate. Streamlit Community Cloud and
 Neon PostgreSQL remain planned targets. No cloud resources were provisioned.
 
+For Phase 8 account setup and private staging prerequisites, use the
+[deployment guide](DEPLOYMENT_GUIDE.md).
+
 ## Runtime
 
 Use Python 3.11 and run from the repository root:

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Prepare read-only Neon access and pinned private model retrieval.
+- Add the staging guide, cloud validation notebook and a Linux startup CI check.
+
 ## 0.8.0
 
 - Verify public ETL, dashboard providers, frozen inference and report exports end to end.

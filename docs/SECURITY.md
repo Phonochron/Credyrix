@@ -18,3 +18,7 @@
 
 The Phase 7 [completion report](../reports/development/phase_07_completion.md)
 records tested controls, dependency scan scope, and remaining limitations.
+
+Phase 8 defines explicit runtime grants and pins both private release assets.
+The GitHub token is restricted to the repository API and is never forwarded
+to a CDN redirect. See [deployment guide](DEPLOYMENT_GUIDE.md).

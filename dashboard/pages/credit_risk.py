@@ -25,7 +25,7 @@ def render():
     )
     educational()
     try:
-        with st.spinner("Checking the local model fingerprint..."):
+        with st.spinner("Checking the frozen model fingerprint..."):
             approved = reference()
             artifact = trusted_model()
     except DataUnavailable as error:

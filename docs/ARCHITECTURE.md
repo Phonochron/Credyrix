@@ -48,3 +48,7 @@ Excel construction, and checksums. The CLI and Streamlit page share that service
 Phase 7 validates the full public ETL-to-report flow in a separate local
 database. Streamlit can import the checkout directly in a dependencies-only
 environment. See [deployment readiness](DEPLOYMENT_READINESS.md).
+
+Phase 8 prepares private Streamlit staging with separate Neon migration
+and runtime access. The hosted model loader verifies approved asset bytes
+before loading. See [deployment guide](DEPLOYMENT_GUIDE.md).

@@ -39,3 +39,16 @@ jobs:
           uv run --no-sync alembic upgrade head
           uv run --no-sync python -m scripts.run_etl --profile uci_public_demo
       - run: uv run --no-sync pytest -q
+      - name: Check Linux Streamlit startup
+        run: |
+          uv run --no-sync python -m streamlit run dashboard/app.py \
+            --server.headless=true --server.address=127.0.0.1 --server.port=8501 &
+          app=$!
+          trap 'kill "$app" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:8501/_stcore/health | grep -qx ok; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1

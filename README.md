@@ -9,6 +9,9 @@ is accepted with deferred manual browser verification. Hosted validation
 and manual browser checks remain required in Phase 8 before public
 release. See [testing](docs/TESTING_GUIDE.md) and
 [deployment readiness](docs/DEPLOYMENT_READINESS.md).
+
+Phase 8 prepares private Streamlit and Neon staging. See the
+[deployment guide](docs/DEPLOYMENT_GUIDE.md) for setup and verification.
 See the [reporting guide](docs/REPORTING_GUIDE.md) and [optional BI setup](docs/BI_INTEGRATION.md).
 
 Credyrix is an educational analytics and decision-support project for exploring consumer credit. Its public demo profile is based on UCI credit-card observations and a separate original synthetic lending example.

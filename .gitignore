@@ -3,6 +3,7 @@
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
 # Data and generated artifacts
 data/raw/*
 data/interim/*

@@ -40,3 +40,10 @@ frozen-model integration. Run
 `uv run python -m scripts.execute_system_integration_notebook` after
 configuring PostgreSQL and the trusted artifact root. See
 [Testing guide](../docs/TESTING_GUIDE.md).
+
+Notebook 17 checks snapshot and optional local/Neon PostgreSQL parity and
+hosted health. Provide `CREDYRIX_LOCAL_DATABASE_URL`,
+`CREDYRIX_NEON_RUNTIME_URL`, and `CREDYRIX_HOSTED_APP_URL` through secure
+environment configuration as applicable. Run
+`uv run python -m scripts.execute_cloud_deployment_notebook` with the
+Credyrix kernel installed. Unconfigured cloud checks are reported as pending.
