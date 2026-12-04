@@ -97,12 +97,12 @@ def render():
             "Fully funded by due date / due schedules.",
         ),
         (
-            "Median DPD",
+            "Typical days overdue",
             number(result["median_days_past_due"]),
             "Days past due among underfunded, overdue schedules.",
         ),
         (
-            "Maximum DPD",
+            "Longest delay in days",
             number(result["max_days_past_due"]),
             "Largest elapsed days among overdue schedules.",
         ),

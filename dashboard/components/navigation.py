@@ -11,7 +11,7 @@ def overview():
 
 def navigation():
     groups = {
-        "Workspace": [
+        "Explore the data": [
             st.Page(
                 overview,
                 title="Executive overview",
@@ -20,12 +20,12 @@ def navigation():
             ),
             st.Page(
                 "pages/portfolio.py",
-                title="UCI portfolio",
+                title="Credit card portfolio",
                 icon=":material/pie_chart:",
             ),
             st.Page(
                 "pages/payments.py",
-                title="Payment intelligence",
+                title="Payment trends",
                 icon=":material/calendar_month:",
             ),
             st.Page(
@@ -34,10 +34,10 @@ def navigation():
                 icon=":material/lightbulb:",
             ),
         ],
-        "Simulation & model": [
+        "Loans and risk": [
             st.Page(
                 "pages/lending_operations.py",
-                title="Synthetic lending",
+                title="Loan simulation",
                 icon=":material/account_balance:",
             ),
             st.Page(
@@ -51,7 +51,7 @@ def navigation():
                 icon=":material/monitoring:",
             ),
         ],
-        "Trust": [
+        "Reports and data quality": [
             st.Page(
                 "pages/reporting_center.py",
                 title="Reporting center",

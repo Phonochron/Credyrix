@@ -119,7 +119,7 @@ def trusted_model(root=None):
         return artifact
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise DataUnavailable(
-            "Inference is disabled. A verified local or approved hosted Phase 4 artifact is required."
+            "Inference is disabled. A verified local or approved hosted credit risk model is required."
         ) from error
 
 

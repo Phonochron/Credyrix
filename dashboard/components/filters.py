@@ -32,7 +32,7 @@ def portfolio_filters(bounds, live):
     dimension = st.selectbox("Segment dimension", dimensions, key="portfolio_dimension")
     if not live:
         st.caption(
-            "Credit-limit and repayment-history filters require PostgreSQL. Segment summaries remain available."
+            "Select Connected data to filter by credit limit or repayment history."
         )
         reset("portfolio_dimension")
         return dimensions[dimension], None, BEHAVIOR[0]
@@ -61,9 +61,7 @@ def payment_filter(months):
 
 def lending_filter(live):
     if not live:
-        st.caption(
-            "Loan-status filtering requires PostgreSQL. The verified snapshot covers all synthetic loans."
-        )
+        st.caption("Select Connected data to filter simulated loans by payment status.")
         return SYNTHETIC_SCOPES[0]
     scope = st.selectbox("Loan scope", SYNTHETIC_SCOPES, key="loan_scope")
     reset("loan_scope")

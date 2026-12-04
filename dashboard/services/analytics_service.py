@@ -7,7 +7,7 @@ from sqlalchemy import text
 
 from credyrix.analytics.insights import build
 from credyrix.analytics.lending import AS_OF, KEY, lending_metrics, read_lending
-from credyrix.analytics.portfolio import payment_behavior, portfolio, read_uci, segments
+from credyrix.analytics.portfolio import distribution, ratio, segments
 from credyrix.analytics.reconciliation import query_results, reconcile
 from credyrix.analytics.statistics import evaluate
 
@@ -82,31 +82,94 @@ def lending_scope(connection, scope):
 
 
 def collect(connection):
-    clients, months = read_uci(connection)
-    overview = portfolio(clients, months)
+    clients = pd.read_sql_query(
+        "SELECT h.*, o.default_payment_next_month AS outcome "
+        "FROM analytics.uci_client_history h LEFT JOIN core.uci_outcomes o USING (client_id)",
+        connection,
+    )
+    measures = ("bill_ntd", "paid_ntd", "utilization_proxy", "paid_to_prior_bill_proxy")
+    stats = ", ".join(
+        f"avg({name}) AS {name}_mean, "
+        + ", ".join(
+            f"percentile_cont({quantile}) WITHIN GROUP (ORDER BY {name}) AS {name}_{label}"
+            for label, quantile in (("median", 0.5), ("p25", 0.25), ("p75", 0.75))
+        )
+        for name in measures
+    )
+    monthly = pd.read_sql_query(
+        f"""
+        SELECT month, count(*) AS rows, count(repayment_status_code) AS known_status,
+               count(*) - count(repayment_status_code) AS missing_status,
+               count(*) FILTER (WHERE repayment_status_code > 0) AS positive_status_rows,
+               count(*) FILTER (WHERE repayment_status_code IN (-2, 0)) AS underspecified_status_rows,
+               count(*) FILTER (WHERE repayment_status_code > 0)::float
+                   / nullif(count(repayment_status_code), 0) AS positive_status_share,
+               count(paid_to_prior_bill_proxy) AS eligible_paid_bill_rows,
+               {stats}
+        FROM analytics.uci_month_observations GROUP BY month ORDER BY month
+        """,
+        connection,
+    )
+    statuses = pd.read_sql_query(
+        "SELECT month, repayment_status_code, count(*) AS rows "
+        "FROM core.uci_monthly_history WHERE repayment_status_code IS NOT NULL "
+        "GROUP BY month, repayment_status_code ORDER BY month, repayment_status_code",
+        connection,
+    )
+    transitions_by_month = pd.read_sql_query(
+        "SELECT month, prior_contiguous_status, repayment_status_code, count(*) AS pairs "
+        "FROM analytics.uci_month_observations "
+        "WHERE prior_contiguous_status IS NOT NULL AND repayment_status_code IS NOT NULL "
+        "GROUP BY month, prior_contiguous_status, repayment_status_code "
+        "ORDER BY month, prior_contiguous_status, repayment_status_code",
+        connection,
+    )
+    missing = (
+        connection.exec_driver_sql(
+            "SELECT count(*) AS rows, count(*)-count(bill_ntd) AS bill_ntd, "
+            "count(*)-count(paid_ntd) AS paid_ntd, "
+            "count(*)-count(repayment_status_code) AS repayment_status_code "
+            "FROM core.uci_monthly_history"
+        )
+        .mappings()
+        .one()
+    )
+    if (
+        clients.client_id.duplicated().any()
+        or int(clients.history_months.sum()) != missing["rows"]
+    ):
+        raise ValueError("UCI client and monthly grains failed reconciliation")
+    labels = clients.outcome.dropna()
+    overview = {
+        "profile": "uci_public_demo",
+        "clients": len(clients),
+        "labeled_clients": len(labels),
+        "missing_labels": len(clients) - len(labels),
+        "label_coverage": ratio(len(labels), len(clients)),
+        "observed_defaults": int(labels.sum()),
+        "observed_default_share": ratio(int(labels.sum()), len(labels)),
+        "credit_limit_ntd": distribution(clients.credit_limit_ntd),
+        "monthly_rows": int(missing["rows"]),
+        "complete_status_histories": int(clients.status_months.eq(6).sum()),
+        "repeated_positive_clients": int(
+            (clients.status_months.eq(6) & clients.positive_months.ge(2)).sum()
+        ),
+        "eligible_paid_bill_rows": int(monthly.eligible_paid_bill_rows.sum()),
+        "missing_monthly_values": {
+            name: int(missing[name])
+            for name in ("bill_ntd", "paid_ntd", "repayment_status_code")
+        },
+    }
     grouped = segments(clients)
-    monthly, transitions = payment_behavior(months)
     lending = lending_scope(connection, "All loans")
     statistical = evaluate(clients)
+    transitions = transitions_by_month.groupby(
+        ["prior_contiguous_status", "repayment_status_code"], as_index=False
+    ).pairs.sum()
     reconcile(
         query_results(connection), overview, grouped, monthly, transitions, lending
     )
 
-    statuses = (
-        months.groupby(["month", "repayment_status_code"])
-        .size()
-        .rename("rows")
-        .reset_index()
-    )
-    transitions_by_month = (
-        months.dropna(subset=["prior_contiguous_status", "repayment_status_code"])
-        .groupby(["month", "prior_contiguous_status", "repayment_status_code"])
-        .size()
-        .rename("pairs")
-        .reset_index()
-    )
-    if transitions_by_month.pairs.sum() != transitions.pairs.sum():
-        raise ValueError("Monthly transitions fail reconciliation")
     audits = (
         connection.exec_driver_sql("""
         SELECT status, ended_at AT TIME ZONE 'UTC' AS ended_utc,

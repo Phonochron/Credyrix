@@ -87,7 +87,7 @@ tests using the existing disposable test database and a loaded public
 development database. For the validation notebook, configure PostgreSQL
 and the frozen artifact, then run
 `uv run python -m scripts.execute_dashboard_notebook`.
-`reports/development/phase_05_completion.md` records measured results.
+`reports/development/dashboard_completion.md` records measured results.
 Future hosting may use Streamlit Community Cloud with Neon and separately
 managed read-only secrets. This phase is local only.
 

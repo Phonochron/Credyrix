@@ -45,8 +45,8 @@ def test_entry_renders_verified_mode(monkeypatch):
     ).run()
     assert not page.exception
     assert page.title[0].value == PAGES["overview"]
-    assert any("Verified snapshot" in item.value for item in page.caption)
-    assert page.radio(key="active_data_mode").options == ["Verified snapshot"]
+    assert any("Saved data" in item.value for item in page.caption)
+    assert page.radio(key="active_data_mode").options == ["Saved data"]
 
 
 def test_mode_never_falls_back(monkeypatch):
@@ -61,6 +61,50 @@ def test_mode_never_falls_back(monkeypatch):
     )
     with pytest.raises(DataUnavailable, match="PostgreSQL is unavailable"):
         load("postgresql")
+
+
+def test_pandas_database_error_is_sanitized(monkeypatch):
+    from contextlib import contextmanager
+
+    import pandas as pd
+
+    from dashboard.services.data_provider import read_transaction
+
+    @contextmanager
+    def failed_database():
+        raise pd.errors.DatabaseError("private connection details")
+        yield
+
+    monkeypatch.setattr("dashboard.services.data_provider.database", failed_database)
+    with pytest.raises(DataUnavailable) as caught, read_transaction():
+        pass
+    assert "private connection details" not in str(caught.value)
+    assert caught.value.__suppress_context__
+
+
+def test_revision_cache_tracks_database_configuration(monkeypatch):
+    from contextlib import contextmanager
+
+    from dashboard.services import data_provider
+
+    calls = []
+
+    @contextmanager
+    def transaction():
+        calls.append(1)
+        yield object()
+
+    monkeypatch.setattr(data_provider, "read_transaction", transaction)
+    monkeypatch.setattr(data_provider, "source_revision", lambda _: ("manifest", 1))
+    data_provider.cached_database_revision.clear()
+    monkeypatch.setenv("CREDYRIX_DATABASE_URL", "postgresql+psycopg://user@host/db")
+    first = data_provider.database_revision()
+    assert data_provider.database_revision() == first
+    assert len(calls) == 1
+    monkeypatch.setenv("CREDYRIX_DATABASE_URL", "postgresql+psycopg://other@host/db")
+    assert data_provider.database_revision() == first
+    assert len(calls) == 2
+    data_provider.cached_database_revision.clear()
 
 
 def test_verified_json_rejects_tampering(tmp_path):

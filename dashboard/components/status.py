@@ -19,22 +19,22 @@ def mode():
 
 
 def source():
-    with st.spinner("Checking dataset evidence..."):
+    with st.spinner(
+        "Loading your selected data source. The first database load may take longer."
+    ):
         try:
             data = load(mode())
         except DataUnavailable as error:
             st.error(str(error))
-            st.caption(
-                "Change the data mode explicitly in the sidebar or check the local setup guide."
-            )
+            st.caption("Try selecting Saved data in the sidebar.")
             st.stop()
     if mode() == "snapshot":
         st.caption(
-            f"Data mode · {MODES[mode()]} | Evidence {data['version']} | Snapshot {data['snapshot_date']}"
+            f"Data source · {MODES[mode()]} | Evidence {data['version']} | Snapshot {data['snapshot_date']}"
         )
     else:
         st.caption(
-            f"Data mode · {MODES[mode()]} | Last committed ETL {data['latest']['snapshot_utc']} UTC"
+            f"Data source · {MODES[mode()]} | Last successful data import {data['latest']['snapshot_utc']} UTC"
         )
     return data
 
@@ -46,6 +46,6 @@ def educational():
 
 
 def empty(
-    message="No records match this scope. Reset filters to see the available population.",
+    message="No records match these filters. Reset the filters to see more results.",
 ):
     st.info(message)

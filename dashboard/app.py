@@ -34,17 +34,17 @@ with st.sidebar:
     except ValueError:
         modes = ["snapshot"]
         st.caption(
-            "PostgreSQL is unavailable until a database connection is configured."
+            "Connected data is not configured. You can still explore Saved data."
         )
     else:
         modes = list(MODES)
     selected_mode = st.radio(
-        "Data mode",
+        "Choose a data source",
         modes,
         format_func=MODES.__getitem__,
         index=modes.index(settings()["default_mode"]) if len(modes) > 1 else 0,
         key="active_data_mode",
-        help="Use the verified snapshot for a quick overview, or PostgreSQL for detailed filters.",
+        help="Saved data opens a verified summary quickly. Connected data reads from the database and offers more filters.",
     )
     st.caption("Educational analysis only")
 st.session_state["dashboard_mode"] = selected_mode

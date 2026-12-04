@@ -37,8 +37,8 @@ notebooks/02b_relational_integrity_investigation.ipynb
 configs/source_manifest.json
 docs/DATASET_CARD.md
 reports/data_quality/phase_01_audit.md
-reports/development/phase_01_completion.md
-reports/development/phase_01_remediation.md
+reports/development/data_engineering_completion.md
+reports/development/data_verification_remediation.md
 
 # Local database and ETL logs
 /reports/generated/

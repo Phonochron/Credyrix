@@ -1,4 +1,4 @@
-# Phase 2 completion
+# Database and ETL completion
 
 **Status: PASS for the public profile at v0.3.0.**
 

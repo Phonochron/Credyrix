@@ -40,6 +40,6 @@ model deployment and inference, hosted PostgreSQL and snapshot parity,
 and secure deployment configuration.
 
 Phase 8 preparation is tracked in the
-[completion record](../reports/development/phase_08_completion.md).
+[completion record](../reports/development/cloud_deployment_completion.md).
 The v0.9.0 release requires verified hosted operation and an approved
 release decision.

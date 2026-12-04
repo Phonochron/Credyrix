@@ -1,4 +1,4 @@
-# Phase 3 completion
+# Business analytics completion
 
 **Status: PASS for the public profile at v0.4.0.**
 Branch `dev/phase-03-business-analytics` starts at Phase 2 commit `7d88cf2`.

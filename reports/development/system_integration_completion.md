@@ -1,4 +1,4 @@
-# Phase 7 completion
+# System integration completion
 
 **PASS WITH DEFERRED MANUAL BROWSER VERIFICATION.** Phase 7 is accepted at
 v0.8.0 under the final authorization. The browser check is deferred to

@@ -3,12 +3,26 @@
 import os
 
 import pytest
-from sqlalchemy.exc import SQLAlchemyError
 
 from dashboard.services.analytics_service import lending_scope, portfolio_scope
 from dashboard.services.data_provider import DataUnavailable, load, read_transaction
 
 pytestmark = pytest.mark.integration
+
+
+def assert_equivalent(actual, expected):
+    if isinstance(expected, dict):
+        assert actual.keys() == expected.keys()
+        for key in expected:
+            assert_equivalent(actual[key], expected[key])
+    elif isinstance(expected, list):
+        assert len(actual) == len(expected)
+        for a, b in zip(actual, expected, strict=True):
+            assert_equivalent(a, b)
+    elif isinstance(expected, float):
+        assert actual == pytest.approx(expected, rel=1e-12, abs=1e-12)
+    else:
+        assert actual == expected
 
 
 def test_dashboard_providers_reconcile():
@@ -24,7 +38,7 @@ def test_dashboard_providers_reconcile():
         "synthetic",
         "insights",
     ):
-        assert live[key] == offline[key], key
+        assert_equivalent(live[key], offline[key])
     assert live["latest"]["manifest_sha256"] == offline["latest"]["manifest_sha256"]
     assert live["portfolio"]["clients"] == 30_000
 
@@ -60,4 +74,4 @@ def test_dashboard_filters_and_read_only():
         conn.exec_driver_sql(
             "CREATE TABLE audit.dashboard_read_only_probe (value integer)"
         )
-    assert isinstance(raised.value.__cause__, SQLAlchemyError)
+    assert raised.value.__suppress_context__

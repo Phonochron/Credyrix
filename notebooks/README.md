@@ -10,16 +10,16 @@ See the [UCI dataset card](../docs/UCI_DATASET_CARD.md) and
 [attribution](../docs/DATA_LICENSES.md). Previous research notebooks are
 retained locally under the suspended research profile.
 
-Phase 2 uses `05_relational_data_analysis.ipynb`, `05a_sql_query_exploration.ipynb`
+Database and ETL uses `05_relational_data_analysis.ipynb`, `05a_sql_query_exploration.ipynb`
 and `05b_etl_validation.ipynb`. Run the migration and two ETL loads first,
 then run `uv run python scripts/execute_database_notebooks.py`. The notebooks
 read the connection from the environment and show aggregate results.
 
-Phase 3 uses the notebooks numbered 06, 06a, 06b and 07. Load the public
-snapshot into a dedicated database with the Phase 3 migration, then run
+Business analytics uses the notebooks numbered 06, 06a, 06b and 07. Load the public
+snapshot into a dedicated database with the Business analytics migration, then run
 `uv run python scripts/execute_business_notebooks.py`.
 
-Phase 4 notebooks 08-12 read frozen artifacts produced by
+Credit risk modeling notebooks 08-12 read frozen artifacts produced by
 `uv run python scripts/run_model_experiments.py` and
 `uv run python scripts/evaluate_model.py`. With the Credyrix kernel installed
 and the local database environment configured, execute them using
@@ -31,7 +31,7 @@ snapshot and the verified frozen model. Configure the environment as described
 in the [dashboard guide](../docs/DASHBOARD_GUIDE.md) and run
 `uv run python -m scripts.execute_dashboard_notebook`.
 
-Phase 6 reporting uses notebooks 14 and 15. Execute them with
+Reporting and business intelligence reporting uses notebooks 14 and 15. Execute them with
 `uv run python -m scripts.execute_reporting_notebooks` after installing the
 Credyrix kernel for this environment.
 

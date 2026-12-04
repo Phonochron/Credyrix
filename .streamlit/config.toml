@@ -2,7 +2,7 @@
 font = "sans serif"
 baseRadius = "0.75rem"
 chartCategoricalColors = ["#B95C35", "#8C414C", "#CF8A32", "#735D4C", "#D46D5D", "#A08565"]
-chartSequentialColors = ["#FFF1DF", "#F2C490", "#D78751", "#AB4D32", "#682A26"]
+chartSequentialColors = ["#FFF1DF", "#F9DBBA", "#F2C490", "#E9A871", "#D78751", "#C46B42", "#AB4D32", "#913E2C", "#7C3428", "#682A26"]
 blueColor = "#AD6642"
 greenColor = "#8B6349"
 violetColor = "#A64B48"

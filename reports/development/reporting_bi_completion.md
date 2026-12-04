@@ -1,4 +1,4 @@
-# Phase 6 completion
+# Reporting and business intelligence completion
 
 **Overall status: PASS WITH DEFERRED MANUAL BROWSER VERIFICATION.**
 Phase 6 is accepted at v0.7.0. Reporting and BI exports are verified locally.
@@ -7,7 +7,7 @@ The manual Reporting Center browser check is deferred to Phase 7.
 The revised release accepts independent formula validation and defers
 live Looker Studio creation. Phase 6.1 reverified the 54-test baseline and
 executed both reporting notebooks. See the
-[verification record](phase_06_verification.md) for current evidence.
+[verification record](reporting_bi_verification.md) for current evidence.
 
 ## Baseline
 

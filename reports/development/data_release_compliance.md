@@ -1,4 +1,4 @@
-# Phase 1 public release compliance
+# Public data release compliance
 
 **Phase 1 public profile: PASS at v0.2.0.** The owner approved the revised criteria and the UCI and synthetic demo scope. Home Credit usage permission remains **UNVERIFIED** and its local research profile remains **SUSPENDED**. The public registry contains only uci_public_demo.
 

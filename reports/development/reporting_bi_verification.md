@@ -1,4 +1,4 @@
-# Phase 6.1 verification
+# Reporting and business intelligence verification
 
 **Release decision: PASS WITH DEFERRED MANUAL BROWSER VERIFICATION.**
 The v0.7.0 release is accepted under the final authorization. Local

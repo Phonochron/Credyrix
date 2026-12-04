@@ -16,7 +16,7 @@
   independent synthetic aggregates are in publication scope. Do not bundle
   local model files, databases, secrets, or user-specific outputs.
 
-The Phase 7 [completion report](../reports/development/phase_07_completion.md)
+The Phase 7 [completion report](../reports/development/system_integration_completion.md)
 records tested controls, dependency scan scope, and remaining limitations.
 
 Phase 8 defines explicit runtime grants and pins both private release assets.

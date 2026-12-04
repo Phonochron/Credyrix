@@ -50,10 +50,12 @@ def report_data(mode, report, *, months=None, limits=None, loan_scope=None):
         raise ValueError("A date range requires a payment report.")
     if limits is not None and (mode != "postgresql" or report != "portfolio"):
         raise ValueError(
-            "Credit limit filtering requires a PostgreSQL portfolio report."
+            "Select Connected data to filter the portfolio by credit limit."
         )
     if loan_scope is not None and (mode != "postgresql" or report != "synthetic"):
-        raise ValueError("Loan scope filtering requires a PostgreSQL synthetic report.")
+        raise ValueError(
+            "Select Connected data to filter simulated loans by payment status."
+        )
 
     if limits is not None and (
         len(limits) != 2

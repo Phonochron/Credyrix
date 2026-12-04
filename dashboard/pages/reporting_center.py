@@ -14,7 +14,7 @@ def render():
     heading(
         "Reporting and BI",
         "Reporting center",
-        "Preview approved aggregates and create a downloadable report.",
+        "Preview summary figures and download a report.",
     )
     educational()
     preferred = mode()
@@ -26,14 +26,14 @@ def render():
         providers = list(MODES)
     preferred = preferred if preferred in providers else "snapshot"
     provider = st.selectbox(
-        "Source provider",
+        "Data source",
         providers,
         index=providers.index(preferred),
         format_func=MODES.__getitem__,
     )
     if provider == "snapshot":
         st.caption(
-            "Snapshot supports payment month ranges. Client and loan filters require PostgreSQL."
+            "Choose a payment date range in either source. Select the database for client and loan filters."
         )
     report = st.selectbox("Report type", REPORTS, format_func=lambda name: name.title())
     output = st.selectbox(
@@ -63,7 +63,7 @@ def render():
     first = next(iter(tables.values()))
     st.dataframe(first[:10], hide_index=True, width="stretch")
     st.caption(
-        "Aggregate validation passed. The download includes a checksum manifest."
+        "Report figures passed validation. An optional file lets you verify download integrity."
     )
     request = provider, report, output, scope
     if st.button("Generate report", type="primary"):
@@ -84,7 +84,7 @@ def render():
             "Download report", files[artifact], artifact, on_click="ignore"
         )
         st.download_button(
-            "Download checksum manifest",
+            "Download file verification details",
             files["manifest.json"],
             "manifest.json",
             "application/json",

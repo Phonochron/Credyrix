@@ -1,4 +1,4 @@
-# Phase 4 completion
+# Credit risk modeling completion
 
 **Status: PASS for the public UCI profile at v0.5.0.**
 Branch `dev/phase-04-credit-risk-modeling` starts at approved commit

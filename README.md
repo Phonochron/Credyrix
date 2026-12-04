@@ -1,16 +1,16 @@
 # Credyrix: Lending Portfolio Intelligence System
 
-Phase 6 (v0.7.0) adds a Reporting Center, six report types, a 12-sheet
-executive workbook, and BI-ready exports. Phase 6 is accepted as
+Reporting and business intelligence (v0.7.0) adds a Reporting Center, six report types, a 12-sheet
+executive workbook, and BI-ready exports. Reporting and business intelligence is accepted as
 **PASS WITH DEFERRED MANUAL BROWSER VERIFICATION**.
 
-Phase 7 (v0.8.0) validates integration and local deployment readiness and
+System integration (v0.8.0) validates integration and local deployment readiness and
 is accepted with deferred manual browser verification. Hosted validation
-and manual browser checks remain required in Phase 8 before public
+and manual browser checks remain required in Cloud deployment before public
 release. See [testing](docs/TESTING_GUIDE.md) and
 [deployment readiness](docs/DEPLOYMENT_READINESS.md).
 
-Phase 8 prepares private Streamlit and Neon staging. See the
+Cloud deployment prepares private Streamlit and Neon staging. See the
 [deployment guide](docs/DEPLOYMENT_GUIDE.md) for setup and verification.
 See the [reporting guide](docs/REPORTING_GUIDE.md) and [optional BI setup](docs/BI_INTEGRATION.md).
 
@@ -25,7 +25,7 @@ uv run python scripts/execute_public_notebooks.py
 uv run pytest -q
 ```
 
-See the [UCI dataset card](docs/UCI_DATASET_CARD.md), [license and attribution](docs/DATA_LICENSES.md), and [publication policy](docs/DATA_GOVERNANCE.md). Phase 1 passes for the v0.2.0 public profile. Future hosting targets are Streamlit Community Cloud and Neon PostgreSQL.
+See the [UCI dataset card](docs/UCI_DATASET_CARD.md), [license and attribution](docs/DATA_LICENSES.md), and [publication policy](docs/DATA_GOVERNANCE.md). Data engineering passes for the v0.2.0 public profile. Future hosting targets are Streamlit Community Cloud and Neon PostgreSQL.
 
 ## Local PostgreSQL
 
@@ -35,14 +35,14 @@ See the [schema and ERD](docs/DATABASE_SCHEMA.md).
 
 ## Business and statistical analytics
 
-The Phase 3 runner generates audited aggregates and an executive report from
+The Business analytics runner generates audited aggregates and an executive report from
 local PostgreSQL. Follow the [reproduction guide](docs/ANALYTICS_METHODOLOGY.md)
 and [metric definitions](docs/BUSINESS_METRICS.md).
 
 ## Educational credit risk model
 
 See the [model card](docs/MODEL_CARD.md), [protocol](docs/EXPERIMENT_PROTOCOL.md),
-and [evaluation](docs/MODEL_EVALUATION.md) for local Phase 4 reproduction.
+and [evaluation](docs/MODEL_EVALUATION.md) for local Credit risk modeling reproduction.
 The fitted artifact estimates historical next-month default probability for
 education. It is unsuitable for approval, rejection, or contemporary lending use.
 

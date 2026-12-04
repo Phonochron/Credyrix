@@ -13,7 +13,7 @@ from dashboard.services.analytics_service import payment_scope
 
 def render():
     heading(
-        "UCI / client-month grain",
+        "Monthly credit card records",
         "Payment intelligence",
         "Follow the six recorded months of the historical Taiwan sample.",
     )
@@ -31,7 +31,7 @@ def render():
         (
             "Positive prior bills",
             number(trend.eligible_paid_bill_rows.sum()),
-            "Eligible observation pairs for the lagged payment proxy.",
+            "Monthly records with a positive bill in the immediately preceding month.",
         ),
         (
             "Contiguous status pairs",
@@ -127,7 +127,7 @@ def render():
     with c:
         metrics = (
             ("positive_status_share", "Positive-code share"),
-            ("utilization_proxy_median", "Median signed utilization proxy"),
+            ("utilization_proxy_median", "Typical bill relative to credit limit"),
             ("paid_to_prior_bill_proxy_median", "Median paid / prior positive bill"),
         )
         for column, title in metrics:

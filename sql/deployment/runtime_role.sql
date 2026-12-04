@@ -2,7 +2,7 @@
 BEGIN;
 DO $$
 BEGIN
-  IF current_database() NOT IN ('credyrix', 'credyrix_phase08_verify') THEN
+  IF current_database() NOT IN ('neondb', 'credyrix', 'credyrix_phase08_verify') THEN
     RAISE EXCEPTION 'Use the dedicated Credyrix deployment database';
   END IF;
   EXECUTE format('REVOKE CREATE, TEMPORARY ON DATABASE %I FROM PUBLIC', current_database());

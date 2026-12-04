@@ -17,23 +17,27 @@ def render(*, show_shortcuts=False):
         "Executive overview",
         "A historical view of Taiwanese credit card behavior, with separate model and simulation evidence.",
     )
+    st.info(
+        "Start with the historical credit card data to explore payment patterns. "
+        "Try the fictional loan and risk examples, then create a report to save the results."
+    )
     data = source()
     p = data["portfolio"]
     cards(
         (
-            "Labeled clients",
+            "Clients with a known outcome",
             number(p["labeled_clients"]),
-            "Unique clients with a recorded UCI outcome.",
+            "Clients whose next-month default status is recorded.",
         ),
         (
-            "Observed default",
+            "Recorded default rate",
             percentage(p["observed_default_share"]),
-            "Next-month default label divided by labeled clients.",
+            "Share of clients with a known outcome who defaulted the next month.",
         ),
         (
             "Monthly observations",
             number(p["monthly_rows"]),
-            "Client-month rows across April to September 2005.",
+            "One record per client per month, April to September 2005.",
         ),
         (
             "Median credit limit",
@@ -42,10 +46,25 @@ def render(*, show_shortcuts=False):
         ),
     )
     if show_shortcuts:
-        portfolio, payments, risk = st.columns(3)
-        portfolio.page_link("pages/portfolio.py", label="Explore portfolio")
-        payments.page_link("pages/payments.py", label="Inspect payment trends")
-        risk.page_link("pages/credit_risk.py", label="Open credit risk demo")
+        with st.container(border=True):
+            st.subheader("Explore the dashboard")
+            data_step, analysis_step, report_step = st.columns(3)
+            with data_step:
+                st.write("**Check the source**")
+                st.page_link("pages/data_governance.py", label="Review data quality")
+            with analysis_step:
+                st.write("**Explore findings**")
+                st.page_link("pages/portfolio.py", label="Explore credit card data")
+                st.page_link("pages/payments.py", label="See payment trends")
+                st.page_link("pages/business_insights.py", label="Read key findings")
+            with report_step:
+                st.write("**Test and share**")
+                st.page_link(
+                    "pages/lending_operations.py", label="Explore simulated loans"
+                )
+                st.page_link("pages/credit_risk.py", label="Try the credit risk demo")
+                st.page_link("pages/model_performance.py", label="Review model results")
+                st.page_link("pages/reporting_center.py", label="Create a report")
     left, right = st.columns([3, 2], gap="large")
     with left:
         outcome = pd.DataFrame(
@@ -72,11 +91,11 @@ def render(*, show_shortcuts=False):
         try:
             model = reference()
             st.metric(
-                "Internal test average precision",
+                "Average precision on test data",
                 f"{model['test']['average_precision']:.4f}",
             )
             st.caption(
-                f"Dummy AP {model['dummy']['average_precision']:.4f} | {model['splits']['test']['rows']:,} test clients"
+                f"Simple baseline average precision {model['dummy']['average_precision']:.4f} | {model['splits']['test']['rows']:,} test clients"
             )
         except DataUnavailable as error:
             st.warning(str(error))

@@ -53,7 +53,7 @@ def test_report_workbooks(report):
 
 
 def test_scope_and_denominator():
-    with pytest.raises(ValueError, match="PostgreSQL"):
+    with pytest.raises(ValueError, match="Connected data"):
         report_data("snapshot", "portfolio", limits=(10000, 100000))
     with pytest.raises(ValueError, match="payment report"):
         report_data("snapshot", "model", months=("2005-05-01", "2005-05-01"))

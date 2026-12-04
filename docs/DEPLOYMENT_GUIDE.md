@@ -6,9 +6,9 @@ GitHub model assets. No hosted service is established by this guide.
 
 ## Neon
 
-After separate authorization, create a **Free** Neon project named
-`credyrix`, database `credyrix`, PostgreSQL **17** and AWS Singapore
-`aws-ap-southeast-1` if available and appropriate for the app. Keep scale to
+The owner-provided Neon project is `credyrix`, branch `production`,
+database `neondb`, and region AWS Singapore. The connected server reported
+PostgreSQL 18.7. Verify the actual account plan and resource usage. Keep scale to
 zero enabled. Neon lists 1 GB storage, 100 CU-hours/month and 5 GB public
 transfer per Free project. The local approved database measured 42,036,371
 bytes, so the initial data is expected to fit. Observe actual storage,

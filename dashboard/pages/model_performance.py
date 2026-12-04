@@ -13,9 +13,9 @@ from dashboard.services.model_service import evidence
 
 def render():
     heading(
-        "Frozen evidence / internal holdout",
+        "Model evaluation",
         "Model performance lab",
-        "Inspect development comparisons, calibration and the one frozen UCI holdout evaluation.",
+        "Compare candidate models and see how the selected model performed on historical data reserved for testing.",
     )
     try:
         artifact = evidence()
@@ -26,7 +26,9 @@ def render():
     st.caption(
         f"UCI historical sample | {test['test_rows']:,} internal test clients | no independent external validation."
     )
-    a, b, c = st.tabs(["Development", "Internal holdout", "Explainability & subgroups"])
+    a, b, c = st.tabs(
+        ["Model development", "Test results", "Score explanations and groups"]
+    )
     with a:
         compare = pd.DataFrame(
             [
@@ -48,7 +50,7 @@ def render():
                 y="Validation AP",
                 color="Feature set",
                 hover_data=["Model", "Train CV AP"],
-                title="Seven development experiments | validation AP",
+                title="Average precision of candidate models on validation data",
                 color_discrete_sequence=PALETTE,
             )
         )

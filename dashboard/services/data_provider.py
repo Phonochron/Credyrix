@@ -4,6 +4,7 @@ import json
 from contextlib import contextmanager
 from hashlib import sha256
 
+import pandas as pd
 import streamlit as st
 import yaml
 from sqlalchemy.exc import SQLAlchemyError
@@ -13,7 +14,7 @@ from credyrix.database.connection import database, database_url
 from credyrix.ingestion.source import inventory
 from dashboard.services import analytics_service
 
-MODES = {"snapshot": "Verified snapshot", "postgresql": "PostgreSQL"}
+MODES = {"snapshot": "Saved data", "postgresql": "Connected data"}
 
 
 class DataUnavailable(RuntimeError):
@@ -49,12 +50,12 @@ def read_transaction():
             conn.exec_driver_sql(
                 "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
             )
-            conn.exec_driver_sql("SET LOCAL statement_timeout = '20s'")
+            conn.exec_driver_sql("SET LOCAL statement_timeout = '90s'")
             yield conn
-    except (SQLAlchemyError, ValueError) as error:
+    except (SQLAlchemyError, pd.errors.DatabaseError, ValueError):
         raise DataUnavailable(
-            "PostgreSQL is unavailable or did not pass the approved data checks."
-        ) from error
+            "PostgreSQL is unavailable or did not pass the approved data checks. Try again or select Saved data."
+        ) from None
 
 
 def database_revision():
@@ -64,6 +65,18 @@ def database_revision():
         raise DataUnavailable(
             "Set CREDYRIX_DATABASE_URL to enable PostgreSQL mode."
         ) from error
+    identity = sha256(url.render_as_string(hide_password=False).encode()).hexdigest()
+    return cached_database_revision(identity)
+
+
+@st.cache_data(ttl=30, max_entries=8, show_spinner=False)
+def cached_database_revision(identity):
+    url = database_url()
+    if (
+        sha256(url.render_as_string(hide_password=False).encode()).hexdigest()
+        != identity
+    ):
+        raise DataUnavailable("Database configuration changed. Please try again.")
     with read_transaction() as conn:
         return (url.host, url.port, url.database, *source_revision(conn))
 
@@ -82,7 +95,7 @@ def source_revision(conn):
     return tuple(row)
 
 
-@st.cache_data(ttl=120, max_entries=32, show_spinner=False)
+@st.cache_data(ttl=900, max_entries=32, show_spinner=False)
 def load_database(revision, version):
     with read_transaction() as conn:
         if (
@@ -120,7 +133,7 @@ def load(mode):
         ) from error
 
 
-@st.cache_data(ttl=120, max_entries=32, show_spinner=False)
+@st.cache_data(ttl=900, max_entries=32, show_spinner=False)
 def filtered_portfolio(revision, lower, upper, behavior):
     with read_transaction() as conn:
         if source_revision(conn) != revision[-2:]:
@@ -130,7 +143,7 @@ def filtered_portfolio(revision, lower, upper, behavior):
         return analytics_service.portfolio_scope(conn, lower, upper, behavior)
 
 
-@st.cache_data(ttl=120, max_entries=16, show_spinner=False)
+@st.cache_data(ttl=900, max_entries=16, show_spinner=False)
 def filtered_lending(revision, scope):
     with read_transaction() as conn:
         if source_revision(conn) != revision[-2:]:

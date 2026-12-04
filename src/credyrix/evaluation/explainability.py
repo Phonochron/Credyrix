@@ -1,7 +1,6 @@
 """Explain the frozen base estimator on bounded development samples."""
 
 import numpy as np
-import shap
 from scipy.stats import spearmanr
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
@@ -20,6 +19,8 @@ def contributions(model, frame, background):
         np.testing.assert_allclose(values.sum(axis=1), expected, rtol=1e-5, atol=1e-5)
         return values[:, :-1], "raw log-odds"
     if isinstance(model, LogisticRegression):
+        import shap
+
         result = shap.LinearExplainer(model, background)(frame)
         expected = model.decision_function(frame)
         np.testing.assert_allclose(
@@ -27,6 +28,8 @@ def contributions(model, frame, background):
         )
         return result.values, "raw log-odds"
     if isinstance(model, RandomForestClassifier):
+        import shap
+
         result = shap.TreeExplainer(model)(frame)
         values = result.values[:, :, 1]
         expected = model.predict_proba(frame)[:, 1]

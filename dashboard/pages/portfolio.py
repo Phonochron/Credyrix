@@ -17,7 +17,7 @@ from dashboard.services.data_provider import (
 
 def render():
     heading(
-        "UCI / client grain",
+        "Historical credit card data",
         "UCI portfolio",
         "Compare observed outcomes across financial and repayment segments.",
     )
@@ -81,7 +81,7 @@ def render():
             )
         )
         figure.update_layout(
-            title="Observed default share by segment | Wilson 95% interval",
+            title="Recorded default rate by group (95% confidence interval)",
             xaxis_title="Segment",
             yaxis_title="Observed default share",
         )
@@ -104,7 +104,7 @@ def render():
                 "population_share": "Population share",
                 "observed_default_share": "Observed default",
                 "median_limit_ntd": "Median limit (NTD)",
-                "median_mean_utilization_proxy": "Median utilization proxy",
+                "median_mean_utilization_proxy": "Typical estimated credit usage",
             }
         ),
         hide_index=True,
@@ -114,7 +114,7 @@ def render():
             for name in (
                 "Population share",
                 "Observed default",
-                "Median utilization proxy",
+                "Typical estimated credit usage",
             )
         },
     )

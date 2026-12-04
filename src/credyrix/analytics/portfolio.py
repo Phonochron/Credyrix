@@ -31,7 +31,7 @@ def read_uci(connection):
     )
     months = pd.read_sql_query(
         """
-        SELECT * FROM analytics.uci_month_observations ORDER BY client_id, month
+        SELECT * FROM analytics.uci_month_observations
     """,
         connection,
     )

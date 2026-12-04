@@ -3,6 +3,7 @@
 import os
 
 import pytest
+from test_dashboard_providers import assert_equivalent
 
 from dashboard.services.reporting_service import report_data
 
@@ -21,7 +22,7 @@ def test_postgresql_reporting_scopes():
         "synthetic_lending_metrics",
         "model_evaluation",
     ):
-        assert live[key] == snapshot[key]
+        assert_equivalent(live[key], snapshot[key])
     assert metadata["source_mode"] == "postgresql"
     assert len(live["statistical_analysis"]) == 4
     scoped, _ = report_data("postgresql", "portfolio", limits=(10000, 100000))
