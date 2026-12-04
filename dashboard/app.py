@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
 # A runtime-only install has dependencies but no editable Credyrix package.
 checkout = Path(__file__).resolve().parents[1]
@@ -23,6 +24,12 @@ st.set_page_config(
     page_icon=":material/monitoring:",
     layout="wide",
 )
+
+try:
+    st.secrets.to_dict()
+except StreamlitSecretNotFoundError:
+    pass
+
 st.html(PROJECT_ROOT / "dashboard/assets/styles.css")
 
 with st.sidebar:
