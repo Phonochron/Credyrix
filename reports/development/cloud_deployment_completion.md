@@ -1,13 +1,23 @@
 # Cloud deployment completion
 
 **PRIVATE STAGING ACCEPTED WITH LIMITATIONS.** The owner selected
-https://credyrix-main.streamlit.app. Hosted checkout `3ad9466` was verified
-before the v0.9.0 release commit; the release commit itself has not yet been
-deployed or verified. The owner explicitly waived separate verification of the
+https://credyrix-main.streamlit.app. The owner subsequently supplied a hosted
+verification screenshot showing the v0.9.0 release checkout. The owner
+explicitly waived separate verification of the
 configured Streamlit branch. Repository, model release and application remain
 private. The dated updates below preserve historical evidence.
 
 ## Current acceptance review — 2026-12-05
+
+The owner-supplied hosted screenshot shows checkout
+`4175ddcdf3edc11a1299718f43ff8148bab56839`, matching the v0.9.0 release
+commit pushed to GitHub. It shows Python 3.11.18, passing runtime role, TLS
+and client-table permission checks, and model probabilities 0.0408461243 and
+0.6340423822, both passing the reference comparison. The database check took
+3,157 ms for one connection; this is not a page-load benchmark. GitHub Actions
+run 47483902356 passed, including PostgreSQL tests and Linux Streamlit startup.
+The hosted checkout check identifies Git HEAD and does not independently prove
+the configured branch or that every running process reloaded the checkout.
 
 For the v0.9.0 release candidate, Ruff lint and formatting passed, 71
 non-integration tests passed, and the three real Neon read-only integration
@@ -49,7 +59,7 @@ private. No claim is made that previously exposed credentials were rotated.
 | Hosted model | Owner screenshot shows Python 3.11.18 and both reference probabilities matching within 1e-6. |
 | Reports | Owner downloaded all six report types as XLSX, CSV ZIP and JSON. All read successfully; XLSX manifests matched. CSV/JSON manifests were not supplied. |
 | Layout | Owner supplied desktop and mobile recordings and confirmed mobile/theme checks. Not every page and interaction was independently checked at every viewport. |
-| CI | GitHub Actions run 47482045075 for `3ad9466` passed. |
+| CI | GitHub Actions run 47483902356 for v0.9.0 commit `4175ddc` passed. |
 | Usage and performance | Owner's Neon screenshots show Free plan and 0.73 CU-hours since December 1; owner reports 2–4 seconds to load. Exact cold/warm and post-idle timings are not available. |
 | Security and publication | Runtime checks cover required relations and audit columns. A 196-path candidate passed path/hash policy checks; this is not a full history, secret, content or license audit. The private model must remain private. |
 
@@ -58,8 +68,8 @@ checkout SHA matched `origin/main` before the release commit. Security and
 publication checks were performed for private staging, with the limited scan,
 excluded path and remaining scope described below. This is not approval to
 publish the repository, app or private model. Post-idle timing is owner-reported,
-not instrumented. The release commit must still be deployed and verified before
-claiming that v0.9.0 is running in the cloud.
+not instrumented. The release checkout was subsequently observed in the hosted
+diagnostic, as recorded above.
 
 The development-container command previously disabled Streamlit CORS and XSRF
 protections; this local change removes those flags. It has not been deployed or
