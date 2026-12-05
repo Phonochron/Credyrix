@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-- Prepare read-only Neon access and pinned private model retrieval.
+## 0.9.0
+
+- Deploy private Streamlit staging with read-only Neon access and pinned private model retrieval.
+- Verify hosted model reference scenarios, database TLS, report downloads, and Neon Free usage.
+- Improve mobile chart readability and add on-demand hosted deployment checks.
 - Add the staging guide, cloud validation notebook and a Linux startup CI check.
 
 ## 0.8.0

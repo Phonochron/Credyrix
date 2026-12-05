@@ -10,8 +10,10 @@ and manual browser checks remain required in Cloud deployment before public
 release. See [testing](docs/TESTING_GUIDE.md) and
 [deployment readiness](docs/DEPLOYMENT_READINESS.md).
 
-Cloud deployment prepares private Streamlit and Neon staging. See the
-[deployment guide](docs/DEPLOYMENT_GUIDE.md) for setup and verification.
+Cloud deployment (v0.9.0) builds on the verified private Streamlit and Neon staging baseline. See the
+[deployment guide](docs/DEPLOYMENT_GUIDE.md) for setup and the
+[cloud verification report](reports/development/cloud_deployment_completion.md)
+for evidence and outstanding release checks.
 See the [reporting guide](docs/REPORTING_GUIDE.md) and [optional BI setup](docs/BI_INTEGRATION.md).
 
 Credyrix is an educational analytics and decision-support project for exploring consumer credit. Its public demo profile is based on UCI credit-card observations and a separate original synthetic lending example.
@@ -25,7 +27,7 @@ uv run python scripts/execute_public_notebooks.py
 uv run pytest -q
 ```
 
-See the [UCI dataset card](docs/UCI_DATASET_CARD.md), [license and attribution](docs/DATA_LICENSES.md), and [publication policy](docs/DATA_GOVERNANCE.md). Data engineering passes for the v0.2.0 public profile. Future hosting targets are Streamlit Community Cloud and Neon PostgreSQL.
+See the [UCI dataset card](docs/UCI_DATASET_CARD.md), [license and attribution](docs/DATA_LICENSES.md), and [publication policy](docs/DATA_GOVERNANCE.md). Data engineering passes for the v0.2.0 public profile.
 
 ## Local PostgreSQL
 

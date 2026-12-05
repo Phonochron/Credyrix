@@ -1,7 +1,8 @@
 # Deployment readiness
 
-Phase 7 verifies the local v0.8.0 deployment candidate. Streamlit Community Cloud and
-Neon PostgreSQL remain planned targets. No cloud resources were provisioned.
+Private Streamlit Community Cloud and Neon PostgreSQL staging are provisioned.
+See the [cloud verification report](../reports/development/cloud_deployment_completion.md)
+for the verified deployment baseline and its limitations.
 
 For Phase 8 account setup and private staging prerequisites, use the
 [deployment guide](DEPLOYMENT_GUIDE.md).

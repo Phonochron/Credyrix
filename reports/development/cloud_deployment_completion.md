@@ -1,13 +1,28 @@
 # Cloud deployment completion
 
-**INCOMPLETE.** Neon, the private model assets and a Streamlit deployment are
-available. The owner selected https://credyrix-main.streamlit.app and reported that
-the model demo and connected-data overview became usable after configuring
-secrets. Independent hosted acceptance checks remain incomplete. The package
-remains v0.8.0. The dated updates below supersede older statements about
-deployment availability.
+**PRIVATE STAGING ACCEPTED WITH LIMITATIONS.** The owner selected
+https://credyrix-main.streamlit.app. Hosted checkout `3ad9466` was verified
+before the v0.9.0 release commit; the release commit itself has not yet been
+deployed or verified. The owner explicitly waived separate verification of the
+configured Streamlit branch. Repository, model release and application remain
+private. The dated updates below preserve historical evidence.
 
 ## Current acceptance review — 2026-12-05
+
+For the v0.9.0 release candidate, Ruff lint and formatting passed, 71
+non-integration tests passed, and the three real Neon read-only integration
+tests passed when run individually. An initial combined integration run was
+interrupted after taking unusually long; a subsequent simple connection and
+the isolated tests succeeded. The 196-path private-staging publication-policy
+candidate passed its path and pinned-hash check. No public release is approved.
+
+An owner-supplied screenshot of the running Streamlit deployment reports
+checkout `3ad9466c3e6471d31fa66a6b0ee1ece260715b55`, Python 3.11.18, passing
+runtime-role/TLS/client-table checks and both reference predictions. The
+checkout SHA matched the observed `origin/main` SHA, and GitHub Actions run
+47482045075 completed successfully. GitHub repository visibility was private.
+The screenshot does not itself identify the configured Streamlit branch; a
+matching checkout does not alone prove that branch configuration.
 
 The owner subsequently reported approximately 3–5 seconds for the requested
 post-idle check; this is an informal observation, not an instrumented timing.
@@ -29,21 +44,22 @@ private. No claim is made that previously exposed credentials were rotated.
 
 | Area | Evidence and status |
 | --- | --- |
-| Private staging | Owner-selected `https://credyrix-main.streamlit.app`; owner footage shows authenticated use. Exact deployed commit and current app visibility have not been independently checked. |
+| Private staging | Owner-selected `https://credyrix-main.streamlit.app`; owner footage shows authenticated use. The checkout SHA was shown by the app and matched `origin/main`; the configured branch and current sharing settings have not been independently checked. |
 | Database and snapshot | Neon `neondb`, PostgreSQL 18.7, client TLS, runtime-role privilege inspection, and seven-group snapshot parity passed. The owner confirmed Connected data works after the TLS fix. |
 | Hosted model | Owner screenshot shows Python 3.11.18 and both reference probabilities matching within 1e-6. |
 | Reports | Owner downloaded all six report types as XLSX, CSV ZIP and JSON. All read successfully; XLSX manifests matched. CSV/JSON manifests were not supplied. |
 | Layout | Owner supplied desktop and mobile recordings and confirmed mobile/theme checks. Not every page and interaction was independently checked at every viewport. |
-| CI | GitHub Actions run 47474419350 for `ba94276` passed. |
+| CI | GitHub Actions run 47482045075 for `3ad9466` passed. |
 | Usage and performance | Owner's Neon screenshots show Free plan and 0.73 CU-hours since December 1; owner reports 2–4 seconds to load. Exact cold/warm and post-idle timings are not available. |
 | Security and publication | Runtime checks cover required relations and audit columns. A 196-path candidate passed path/hash policy checks; this is not a full history, secret, content or license audit. The private model must remain private. |
 
-**Release gate: open.** The actual deployed commit and full security/publication
-review remain unverified; the post-idle timing is owner-reported. Do not claim the remaining gates
-passed or change package version until their evidence is available. An
-on-demand diagnostic proves the deployed app includes that feature but does
-not identify an exact SHA. Repository visibility and the private release must
-not be changed as part of this review.
+**Release decision:** the owner waived configured-branch verification; the
+checkout SHA matched `origin/main` before the release commit. Security and
+publication checks were performed for private staging, with the limited scan,
+excluded path and remaining scope described below. This is not approval to
+publish the repository, app or private model. Post-idle timing is owner-reported,
+not instrumented. The release commit must still be deployed and verified before
+claiming that v0.9.0 is running in the cloud.
 
 The development-container command previously disabled Streamlit CORS and XSRF
 protections; this local change removes those flags. It has not been deployed or
