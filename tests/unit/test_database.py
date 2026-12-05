@@ -1,5 +1,6 @@
 """Database configuration and restricted-profile guards."""
 
+import certifi
 import pytest
 
 from credyrix.database.connection import database_url
@@ -27,6 +28,16 @@ def test_neon_connection_schemes_preserve_tls(monkeypatch, scheme):
     )
     url = database_url()
     assert url.drivername == "postgresql+psycopg"
+    assert url.query["sslmode"] == "verify-full"
+
+
+def test_system_certificate_uses_bundled_ca_without_weakening_tls(monkeypatch):
+    monkeypatch.setenv(
+        "CREDYRIX_DATABASE_URL",
+        "postgresql://user:password@host/demo?sslmode=verify-full&sslrootcert=system",
+    )
+    url = database_url()
+    assert url.query["sslrootcert"] == certifi.where()
     assert url.query["sslmode"] == "verify-full"
 
 

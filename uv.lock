@@ -334,6 +334,7 @@ version = "0.8.0"
 source = { editable = "." }
 dependencies = [
     { name = "alembic" },
+    { name = "certifi" },
     { name = "joblib" },
     { name = "matplotlib" },
     { name = "numpy" },
@@ -365,6 +366,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "alembic", specifier = ">=1,<2" },
+    { name = "certifi" },
     { name = "joblib", specifier = ">=1,<2" },
     { name = "matplotlib" },
     { name = "numpy" },

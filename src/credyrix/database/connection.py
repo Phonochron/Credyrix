@@ -3,6 +3,7 @@
 import os
 from contextlib import contextmanager
 
+import certifi
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ArgumentError
@@ -20,6 +21,8 @@ def database_url(variable="CREDYRIX_DATABASE_URL"):
         url = url.set(drivername="postgresql+psycopg")
     if url.drivername != "postgresql+psycopg" or not url.database:
         raise ValueError(f"{variable} must use postgresql+psycopg and name a database")
+    if url.query.get("sslrootcert") == "system":
+        url = url.update_query_dict({"sslrootcert": certifi.where()})
     return url
 
 
