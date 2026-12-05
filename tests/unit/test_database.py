@@ -19,6 +19,16 @@ def test_database_configuration(monkeypatch):
     assert database_url().database == "demo"
 
 
+@pytest.mark.parametrize("scheme", ["postgres", "postgresql", "postgresql+psycopg"])
+def test_neon_connection_schemes_preserve_tls(monkeypatch, scheme):
+    monkeypatch.setenv(
+        "CREDYRIX_DATABASE_URL", f"{scheme}://user:password@host/demo?sslmode=verify-full"
+    )
+    url = database_url()
+    assert url.drivername == "postgresql+psycopg"
+    assert url.query["sslmode"] == "verify-full"
+
+
 def test_etl_rejects_restricted_and_unknown_profile():
     require_public_profile("uci_public_demo")
     for profile in ("home_credit_research", "unknown"):

@@ -36,7 +36,9 @@ def request_asset(host, path, headers, size, allow_redirect=False):
             if response.status != 200:
                 if response.status in (401, 403, 404):
                     raise ModelAssetError(
-                        "GitHub could not authorize access to the model. Check the token's repository access and Contents read permission."
+                        f"Model download failed (HTTP {response.status}, "
+                        f"{'GitHub API' if host == API_HOST else 'download server'}). "
+                        "Check the asset IDs and token repository access and Contents read permission."
                     )
                 raise ModelAssetError("GitHub model download failed. Please try again.")
             return response.read(size + 1)

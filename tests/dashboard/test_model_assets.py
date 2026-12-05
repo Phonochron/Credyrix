@@ -88,4 +88,5 @@ def test_private_release_access_failure_is_actionable_and_safe(monkeypatch, stat
     with pytest.raises(model_assets.ModelAssetError) as caught:
         model_assets.release_asset("123", "secret-fixture", 5, "unused")
     assert "repository access" in str(caught.value)
+    assert f"HTTP {status}" in str(caught.value)
     assert "secret-fixture" not in str(caught.value)

@@ -16,6 +16,8 @@ def database_url(variable="CREDYRIX_DATABASE_URL"):
         url = make_url(value)
     except ArgumentError:
         raise ValueError(f"{variable} is not a valid database URL") from None
+    if url.drivername in ("postgres", "postgresql"):
+        url = url.set(drivername="postgresql+psycopg")
     if url.drivername != "postgresql+psycopg" or not url.database:
         raise ValueError(f"{variable} must use postgresql+psycopg and name a database")
     return url

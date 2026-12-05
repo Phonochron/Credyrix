@@ -40,11 +40,12 @@ with st.sidebar:
     st.markdown("#### Data source")
     try:
         database_url()
-    except ValueError:
+    except ValueError as error:
         modes = ["snapshot"]
-        st.caption(
-            "Connected data is not configured. You can still explore Saved data."
-        )
+        if str(error).startswith("Set "):
+            st.caption("Connected data needs a database URL in the app secrets.")
+        else:
+            st.caption("The database URL in the app secrets has an invalid format.")
     else:
         modes = list(MODES)
     selected_mode = st.radio(
