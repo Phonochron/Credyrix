@@ -32,3 +32,8 @@ def test_hosted_checks_use_fixed_scenarios(monkeypatch):
     assert result["model_matches"] and result["tls"] and result["runtime_role"]
     assert result["can_read"] and not result["can_write"]
     assert all(frame.iloc[0]["credit_limit_ntd"] == 120_000 for frame in inputs)
+
+
+def test_checkout_commit_handles_missing_git(monkeypatch, tmp_path):
+    monkeypatch.setattr(hosted_verification, "PROJECT_ROOT", tmp_path)
+    assert hosted_verification.checkout_commit() is None

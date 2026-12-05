@@ -61,6 +61,9 @@ def render():
                 )
                 st.write(f"Python: {check['python']}")
                 st.write(
+                    f"Checkout commit: {check['checkout_commit'] or 'Unavailable'}"
+                )
+                st.write(
                     f"Runtime role, TLS and client-table permissions: {'Passed' if database_ok else 'Needs attention'}"
                 )
                 st.write(

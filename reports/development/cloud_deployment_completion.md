@@ -9,6 +9,24 @@ deployment availability.
 
 ## Current acceptance review — 2026-12-05
 
+The owner subsequently reported approximately 3–5 seconds for the requested
+post-idle check; this is an informal observation, not an instrumented timing.
+The supplied deployment-information screenshot did not show the branch or
+commit hash, so neither is confirmed by that screenshot. It reported `uv.lock`
+as the dependency source and a server on port 8501; these are owner-supplied
+observations rather than independent inspection of the hosted process.
+The on-demand check now attempts to display the local Git checkout HEAD when
+Git metadata and the executable are available; unavailable metadata is reported
+as such. A checkout hash by itself does not verify that every running process
+has reloaded the checkout or that the branch is correct.
+
+A limited pattern scan of `git log --all -p` found no GitHub token or private
+key patterns. Database URL patterns appeared in two files containing example
+and test values. This scan does not cover binary content, inaccessible refs,
+all credential formats, or permissions and licenses; it is not a complete
+publication or incident audit. GitHub repository visibility was confirmed
+private. No claim is made that previously exposed credentials were rotated.
+
 | Area | Evidence and status |
 | --- | --- |
 | Private staging | Owner-selected `https://credyrix-main.streamlit.app`; owner footage shows authenticated use. Exact deployed commit and current app visibility have not been independently checked. |
@@ -20,8 +38,8 @@ deployment availability.
 | Usage and performance | Owner's Neon screenshots show Free plan and 0.73 CU-hours since December 1; owner reports 2–4 seconds to load. Exact cold/warm and post-idle timings are not available. |
 | Security and publication | Runtime checks cover required relations and audit columns. A 196-path candidate passed path/hash policy checks; this is not a full history, secret, content or license audit. The private model must remain private. |
 
-**Release gate: open.** The actual deployed commit, post-idle behavior and full
-security/publication review remain unverified. Do not claim the remaining gates
+**Release gate: open.** The actual deployed commit and full security/publication
+review remain unverified; the post-idle timing is owner-reported. Do not claim the remaining gates
 passed or change package version until their evidence is available. An
 on-demand diagnostic proves the deployed app includes that feature but does
 not identify an exact SHA. Repository visibility and the private release must
