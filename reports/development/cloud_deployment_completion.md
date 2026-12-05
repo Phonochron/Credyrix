@@ -1,8 +1,38 @@
 # Cloud deployment completion
 
-**INCOMPLETE.** Local staging preparation is implemented. The private model assets and Neon database are available. Streamlit staging
-remains pending. No hosted application URL or deployed application commit is available. The package
-remains v0.8.0.
+**INCOMPLETE.** Neon, the private model assets and a Streamlit deployment are
+available. The owner supplied https://credyrix.streamlit.app and reported that
+the model demo and connected-data overview became usable after configuring
+secrets. Independent hosted acceptance checks remain incomplete. The package
+remains v0.8.0. The dated updates below supersede older statements about
+deployment availability.
+
+## Verification update — 2026-12-05
+
+The owner reported that connected data and the credit risk demo worked after
+correcting the database URL and granting the GitHub token access to the private
+repository. Exact hosted model probabilities, deployed runtime and the full
+browser matrix have not been independently verified. Repository main was
+confirmed at `9a671f59aae29f35cb7f83aacbcba14546267b1c`; the actual hosted
+commit was not independently confirmed. CI run 47458271487 failed its Ruff
+format check; the one-line formatting fix passed locally and remains unpushed.
+
+Local Ruff lint and format checks passed, as did 65 non-integration tests.
+Three read-only dashboard and reporting integration tests passed against the
+Neon runtime role. Notebook 17 was executed in memory from a fresh kernel with
+the Neon runtime connection: client TLS, read-only transaction and UPDATE
+privilege checks passed; all seven metric groups and the executive report
+matched the snapshot. The observed local provider cold/warm times were
+5,042/2 ms; the warm observation includes caching and is not a hosted latency
+measurement. Local PostgreSQL comparison was not configured. The unauthenticated
+hosted health probe returned HTTP 303 and did not verify health.
+
+Automated browser access was unavailable. All nine hosted pages, six report
+types and actual downloads, hosted reference probabilities, desktop/mobile
+layouts, light/dark themes, deployed runtime and secret role, hosted timings,
+plan usage and security/publication review still need evidence. The owner
+confirmed the Neon account is on the Free plan; actual usage was not checked.
+Do not finalize v0.9.0 until the mandatory checks pass.
 
 ## Baseline and remote CI
 

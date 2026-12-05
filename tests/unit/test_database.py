@@ -22,7 +22,8 @@ def test_database_configuration(monkeypatch):
 @pytest.mark.parametrize("scheme", ["postgres", "postgresql", "postgresql+psycopg"])
 def test_neon_connection_schemes_preserve_tls(monkeypatch, scheme):
     monkeypatch.setenv(
-        "CREDYRIX_DATABASE_URL", f"{scheme}://user:password@host/demo?sslmode=verify-full"
+        "CREDYRIX_DATABASE_URL",
+        f"{scheme}://user:password@host/demo?sslmode=verify-full",
     )
     url = database_url()
     assert url.drivername == "postgresql+psycopg"
