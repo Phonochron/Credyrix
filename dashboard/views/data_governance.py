@@ -36,6 +36,42 @@ def render():
     st.info(
         "Credyrix uses historical UCI credit card data and a separate simulated loan dataset."
     )
+    with st.expander("Check this deployment"):
+        st.caption(
+            "Run an on-demand check of the database connection and two fictional model examples. "
+            "No connection details or credentials are displayed."
+        )
+        if st.button("Run deployment checks"):
+            from dashboard.services.data_provider import DataUnavailable
+            from dashboard.services.hosted_verification import verify_hosted
+
+            try:
+                with st.spinner("Checking the connection and model..."):
+                    check = verify_hosted()
+            except (DataUnavailable, ValueError, TypeError):
+                st.error(
+                    "The deployment check could not finish. Check connected data and model access."
+                )
+            else:
+                database_ok = (
+                    check["runtime_role"]
+                    and check["can_read"]
+                    and not check["can_write"]
+                    and check["tls"]
+                )
+                st.write(f"Python: {check['python']}")
+                st.write(
+                    f"Runtime role, TLS and client-table permissions: {'Passed' if database_ok else 'Needs attention'}"
+                )
+                st.write(
+                    f"Database check: {check['database_ms']} ms (one connection; not a page-load benchmark)"
+                )
+                st.write(
+                    f"Model examples: {check['probabilities'][0]:.10f}, {check['probabilities'][1]:.10f}"
+                )
+                st.write(
+                    f"Model reference comparison: {'Passed' if check['model_matches'] else 'Needs attention'}"
+                )
     st.subheader("Source and file verification")
     st.code(data["latest"]["manifest_sha256"], language=None)
     st.caption(f"Last successful data import: {data['latest']['snapshot_utc']} UTC")

@@ -1,13 +1,51 @@
 # Cloud deployment completion
 
 **INCOMPLETE.** Neon, the private model assets and a Streamlit deployment are
-available. The owner supplied https://credyrix.streamlit.app and reported that
+available. The owner selected https://credyrix-main.streamlit.app and reported that
 the model demo and connected-data overview became usable after configuring
 secrets. Independent hosted acceptance checks remain incomplete. The package
 remains v0.8.0. The dated updates below supersede older statements about
 deployment availability.
 
 ## Verification update — 2026-12-05
+
+After switching Streamlit secrets to the runtime URL, the owner reported a TLS
+certificate error. Commit `25b05ab4566572e33cec2f35e7285fef2ca91155` uses the
+bundled CA for this configuration and its CI passed. The owner subsequently
+reported that Connected data loaded successfully. The exact hosted role and
+TLS state were not independently inspected. A new on-demand deployment check
+was tested locally against the Neon runtime role and private release: it
+confirmed client TLS, SELECT and denied UPDATE on `core.uci_clients`, and
+both reference probabilities. The check has not yet been run on Streamlit.
+The owner confirmed that Neon is on the Free plan; numeric usage remains
+unverified. The measured 5,700 ms local database check includes a connection
+and is not a hosted page-load or performance benchmark.
+
+The owner selected `https://credyrix-main.streamlit.app` as the staging URL
+and confirmed the mobile and theme check after the mobile layout update.
+Owner-supplied desktop and mobile recordings show navigation, connected data,
+and model results; these recordings are not independent verification of every
+interaction or the exact deployed commit. CI run 47468092829 for commit
+`1cebbd1c8c75d803350c6e7261775b73ec8ae560` passed. Remote main was observed at
+that commit; the hosted commit and Python runtime remain unconfirmed.
+
+The six downloaded PostgreSQL XLSX reports were readable and each matched its
+supplied manifest SHA-256 and byte count. All six CSV ZIP archives passed ZIP
+integrity checks and their CSV files parsed; all six JSON reports parsed with
+the expected report identifiers. Their separate ZIP and JSON manifests were
+not supplied, so their checksums were not verified. The executive workbook
+contains 30,000 labeled clients and 6,636 defaults (22.12%). Its formula check
+has no cached result; native Excel recalculation was not verified.
+
+The pinned private release was downloaded locally and both approved example
+scenarios at an NTD 120,000 limit scored 0.0408461243 and 0.6340423822,
+respectively, within 1e-6 of the references. This is local inference using the
+private release, not an exact-precision measurement of hosted inference.
+A direct Neon connection independently confirmed `credyrix_runtime`,
+`neondb`, PostgreSQL 18.7, client TLS, SELECT permitted and UPDATE denied on
+`core.uci_clients`; database size was 28,753,920 bytes. This does not establish
+which role is configured in Streamlit secrets. Account plan usage and hosted
+performance remain unverified. Browser access automation was unavailable.
 
 The owner reported that connected data and the credit risk demo worked after
 correcting the database URL and granting the GitHub token access to the private
