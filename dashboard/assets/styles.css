@@ -83,10 +83,14 @@
 [data-testid="stMetric"]:hover { border-color: rgba(185, 92, 53, .67); }
 [data-testid="stPageLink"] a,
 .stButton button, .stFormSubmitButton button, [role="tab"] {
-  transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+  transition: background-color 180ms ease-out, color 180ms ease-out,
+              border-color 180ms ease-out, transform 180ms ease-out;
 }
 .stButton button:hover, .stFormSubmitButton button:hover {
   border-color: #b95c35;
+}
+@media (hover: hover) {
+  .stButton button:hover, .stFormSubmitButton button:hover { transform: translateY(-2px); }
 }
 .stButton button:focus-visible, .stFormSubmitButton button:focus-visible {
   outline: 2px solid #b95c35;
@@ -109,6 +113,7 @@
   [class*="st-key-cred_page_header_"], [data-testid="stPlotlyChart"] { animation: none; }
   [data-testid="stMetric"], [data-testid="stPageLink"] a,
   .stButton button, .stFormSubmitButton button, [role="tab"] { transition: none; }
+  .stButton button:hover, .stFormSubmitButton button:hover { transform: none; }
 }
 
 [data-testid="stSidebar"] [data-testid="stPageLink"] a {
@@ -170,6 +175,9 @@
     font-size: clamp(1.75rem, 8vw, 2.4rem);
   }
   [data-testid="stMetricValue"] { font-size: clamp(1.45rem, 7vw, 2rem); }
+  [data-testid="stPlotlyChart"] .modebar { display: none; }
+  [data-testid="stDataFrame"] { max-width: 100%; }
+  [data-testid="stTabs"] [role="tablist"] { overflow-x: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-testid="stSidebar"] [data-testid="stPageLink"] a,

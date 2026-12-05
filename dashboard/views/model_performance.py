@@ -54,6 +54,7 @@ def render():
                 color_discrete_sequence=PALETTE,
             )
         )
+        st.caption("Swipe sideways to see all columns in wide tables.")
         st.dataframe(compare, hide_index=True, width="stretch")
         st.caption(
             f"Selected {dev['selected']} | Probability map: {dev['calibration_selected']} | selection fixed before test."
@@ -75,10 +76,9 @@ def render():
             "Operating point trade-offs | validation population",
             {"threshold": "Threshold", "value": "Proportion", "variable": "Metric"},
         )
-        figure.add_vline(
-            x=test["threshold"], line_dash="dash", annotation_text="Frozen threshold"
-        )
+        figure.add_vline(x=test["threshold"], line_dash="dash")
         show(figure)
+        st.caption(f"Dashed line: fixed demo cutoff ({test['threshold']:.0%}).")
     with b:
         metrics = (
             "average_precision",
