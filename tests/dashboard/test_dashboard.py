@@ -100,6 +100,33 @@ def test_pandas_database_error_is_sanitized(monkeypatch):
     assert caught.value.__suppress_context__
 
 
+@pytest.mark.parametrize(
+    ("detail", "expected"),
+    [
+        ("certificate verify failed; password=secret", "TLS certificate"),
+        ("password authentication failed; password=secret", "authentication failed"),
+        ("permission denied; password=secret", "does not have permission"),
+    ],
+)
+def test_database_error_diagnostics_hide_secrets(monkeypatch, detail, expected):
+    from contextlib import contextmanager
+
+    import pandas as pd
+
+    from dashboard.services.data_provider import read_transaction
+
+    @contextmanager
+    def failed_database():
+        raise pd.errors.DatabaseError(detail)
+        yield
+
+    monkeypatch.setattr("dashboard.services.data_provider.database", failed_database)
+    with pytest.raises(DataUnavailable) as caught, read_transaction():
+        pass
+    assert expected in str(caught.value)
+    assert "password=secret" not in str(caught.value)
+
+
 def test_revision_cache_tracks_database_configuration(monkeypatch):
     from contextlib import contextmanager
 

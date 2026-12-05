@@ -52,10 +52,18 @@ def read_transaction():
             )
             conn.exec_driver_sql("SET LOCAL statement_timeout = '90s'")
             yield conn
-    except (SQLAlchemyError, pd.errors.DatabaseError, ValueError):
-        raise DataUnavailable(
-            "PostgreSQL is unavailable or did not pass the approved data checks. Try again or select Saved data."
-        ) from None
+    except (SQLAlchemyError, pd.errors.DatabaseError, ValueError) as error:
+        cause = getattr(error, "orig", error)
+        detail = str(cause).lower()
+        state = getattr(cause, "sqlstate", None)
+        message = "PostgreSQL is unavailable or did not pass the approved data checks. Try again or select Saved data."
+        if "certificate" in detail or "sslrootcert" in detail:
+            message = "Connected data could not verify the database TLS certificate. Check the hosted certificate configuration."
+        elif state == "28P01" or "password authentication failed" in detail:
+            message = "Connected data authentication failed. Check the read-only database credentials in app secrets."
+        elif state == "42501" or "permission denied" in detail:
+            message = "The connected data role does not have permission to read the required data."
+        raise DataUnavailable(message) from None
 
 
 def database_revision():
