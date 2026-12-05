@@ -7,7 +7,84 @@ secrets. Independent hosted acceptance checks remain incomplete. The package
 remains v0.8.0. The dated updates below supersede older statements about
 deployment availability.
 
+## Current acceptance review — 2026-12-05
+
+| Area | Evidence and status |
+| --- | --- |
+| Private staging | Owner-selected `https://credyrix-main.streamlit.app`; owner footage shows authenticated use. Exact deployed commit and current app visibility have not been independently checked. |
+| Database and snapshot | Neon `neondb`, PostgreSQL 18.7, client TLS, runtime-role privilege inspection, and seven-group snapshot parity passed. The owner confirmed Connected data works after the TLS fix. |
+| Hosted model | Owner screenshot shows Python 3.11.18 and both reference probabilities matching within 1e-6. |
+| Reports | Owner downloaded all six report types as XLSX, CSV ZIP and JSON. All read successfully; XLSX manifests matched. CSV/JSON manifests were not supplied. |
+| Layout | Owner supplied desktop and mobile recordings and confirmed mobile/theme checks. Not every page and interaction was independently checked at every viewport. |
+| CI | GitHub Actions run 47474419350 for `ba94276` passed. |
+| Usage and performance | Owner's Neon screenshots show Free plan and 0.73 CU-hours since December 1; owner reports 2–4 seconds to load. Exact cold/warm and post-idle timings are not available. |
+| Security and publication | Runtime checks cover required relations and audit columns. A 196-path candidate passed path/hash policy checks; this is not a full history, secret, content or license audit. The private model must remain private. |
+
+**Release gate: open.** The actual deployed commit, post-idle behavior and full
+security/publication review remain unverified. Do not claim the remaining gates
+passed or change package version until their evidence is available. An
+on-demand diagnostic proves the deployed app includes that feature but does
+not identify an exact SHA. Repository visibility and the private release must
+not be changed as part of this review.
+
+The development-container command previously disabled Streamlit CORS and XSRF
+protections; this local change removes those flags. It has not been deployed or
+tested in a running development container. The reviewed hosted verification
+service and its test were added to the path allowlist. The development-container
+configuration remains excluded from the public candidate: its setup executes
+package upgrades and unpinned installation, requiring separate review.
+The updated 196-path candidate passed `check_publication`; a limited current
+tracked-file scan for common GitHub token, private-key and credentialed
+PostgreSQL URL patterns found only the documented template and test fixtures.
+It did not scan Git history and is not a comprehensive secret scan. Local
+Ruff lint and format checks passed; 70 non-integration tests passed, with six
+integration tests deselected rather than counted as passing.
+
+The following entries are historical observations. When they differ from the
+current review above, the current review takes precedence.
+
 ## Verification update — 2026-12-05
+
+An owner-supplied Neon project Usage screenshot, measured since December 1,
+2026, reports compute 0.73 CU-hours, storage 53.03 MB, history 1.07 MB and
+network transfer 762.47 MB. These are provider usage figures; the separately
+observed 28,753,920-byte `neondb` PostgreSQL size is not the same measure.
+
+The owner reported hosted page loading of approximately 2–4 seconds. This is
+an informal observation without separate cold/warm measurements. Neon
+monitoring screenshots show inactive/idle periods and a `neondb` size around
+29 MB; they do not show cumulative CU-hours or establish a timed sleep/wake
+test. Some connection metrics were marked unavailable in the screenshots.
+
+Read-only privilege inspection against Neon confirmed SELECT on all eight
+tables/views listed in `runtime_role.sql`, SELECT on all nine required audit
+columns, and no INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES or TRIGGER table
+privileges on those objects. The runtime role had none of the inspected
+administrative attributes or role memberships. This is not a complete audit of
+all database objects or historic credentials.
+
+The current working-tree publication precheck found all present pinned files
+matching their recorded hashes. Three of 197 tracked paths were not in the
+publication allowlist: `.devcontainer/devcontainer.json`,
+`dashboard/services/hosted_verification.py`, and
+`tests/dashboard/test_hosted_verification.py`. This path/hash precheck is not a
+content, history, license, or secret audit and does not authorize making the
+private repository or model release public.
+
+An owner-supplied Neon Billing screenshot shows Free Plan as the current plan
+at $0/month, with displayed per-project allowances of 1 GB storage, autoscaling
+to 2 CU, 100 compute hours and 10 branches. These are plan allowances, not
+measured consumption; account usage was not visible in the screenshot.
+
+An owner-supplied screenshot of the on-demand deployment check shows hosted
+Python 3.11.18, the expected runtime role, TLS, SELECT and denied UPDATE on
+`core.uci_clients`, and probabilities 0.0408461243 and 0.6340423822. Both
+probabilities passed the 1e-6 reference comparison. One hosted database check
+was 3,101 ms; it includes one connection and is not a page-load benchmark.
+The screenshot does not independently identify the deployed commit or prove
+permissions on all database objects. CI run 47474419350 for `ba94276` passed.
+Numeric Neon plan usage, hosted page-load and sleep/wake performance, and the
+remaining full acceptance and publication checks are still unverified.
 
 After switching Streamlit secrets to the runtime URL, the owner reported a TLS
 certificate error. Commit `25b05ab4566572e33cec2f35e7285fef2ca91155` uses the
