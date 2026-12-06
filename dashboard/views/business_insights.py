@@ -28,7 +28,12 @@ def render():
         "Explore findings from historical credit card records or a separate loan simulation.",
     )
     data = source()
-    profile = st.selectbox("Dataset", tuple(DATASETS), format_func=DATASETS.__getitem__)
+    profile = st.selectbox(
+        "Choose a dataset", tuple(DATASETS), format_func=DATASETS.__getitem__
+    )
+    st.caption(
+        "Credit card findings describe historical records. Simulated loan findings use a separate fictional dataset."
+    )
     for item in (row for row in data["insights"] if row["profile"] == profile):
         with st.container(border=True):
             st.subheader(TITLES.get(item["id"], item["question"]))
@@ -46,7 +51,7 @@ def render():
                 st.write(f"**Records included:** {item['population']}")
                 st.write(f"**Method:** {item['method']}")
                 st.write(f"**Interpretation:** {item['interpretation']}")
-                st.write(f"**Follow-up:** {item['recommendation']}")
+                st.write(f"**What to explore next:** {item['recommendation']}")
                 st.write(f"**Limits:** {item['limitations']}")
                 st.caption(f"Reference: {item['evidence']}")
 

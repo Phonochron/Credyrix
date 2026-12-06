@@ -17,10 +17,6 @@ def render(*, show_shortcuts=False):
         "Executive overview",
         "A historical view of Taiwanese credit card behavior, with separate model and simulation evidence.",
     )
-    st.info(
-        "Start with the historical credit card data to explore payment patterns. "
-        "Try the fictional loan and risk examples, then create a report to save the results."
-    )
     data = source()
     p = data["portfolio"]
     cards(

@@ -9,6 +9,15 @@ from dashboard.components.status import educational, heading, mode
 from dashboard.services.data_provider import MODES, DataUnavailable, load
 from dashboard.services.reporting_service import report_data, report_files
 
+REPORT_LABELS = {
+    "executive": "Executive summary",
+    "portfolio": "Credit card portfolio",
+    "payments": "Payment trends",
+    "synthetic": "Simulated loans",
+    "model": "Model evaluation",
+    "governance": "Data quality and sources",
+}
+
 
 def render():
     heading(
@@ -35,10 +44,16 @@ def render():
         st.caption(
             "Choose a payment date range in either source. Select the database for client and loan filters."
         )
-    report = st.selectbox("Report type", REPORTS, format_func=lambda name: name.title())
+    report = st.selectbox(
+        "Report type",
+        REPORTS,
+        format_func=lambda name: REPORT_LABELS.get(name, name.title()),
+    )
     output = st.selectbox(
         "File format", ["xlsx", "csv", "json"], format_func=lambda name: name.upper()
     )
+    if output == "csv":
+        st.caption("CSV tables are packaged together in a ZIP file.")
     scope = {}
     try:
         if report == "payments":
@@ -80,6 +95,7 @@ def render():
     if saved and saved[0] == request:
         files = saved[1]
         artifact = next(name for name in files if name != "manifest.json")
+        st.success("Your report is ready to download.")
         st.download_button(
             "Download report", files[artifact], artifact, on_click="ignore"
         )

@@ -65,8 +65,10 @@ def navigation():
         ],
     }
     selected = st.navigation(groups, position="hidden")
-    for label, pages in groups.items():
-        st.sidebar.caption(label.upper())
-        for page in pages:
-            st.sidebar.page_link(page, width="stretch")
+    with st.sidebar:
+        for index, (label, pages) in enumerate(groups.items()):
+            with st.container(border=True, key=f"cred_navigation_group_{index}"):
+                st.caption(label.upper())
+                for page in pages:
+                    st.page_link(page, width="stretch")
     return selected

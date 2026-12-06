@@ -19,22 +19,25 @@ def mode():
 
 
 def source():
-    with st.spinner(
-        "Loading your selected data source. The first database load may take longer."
-    ):
+    loading = (
+        "Connecting to the database and checking the latest data..."
+        if mode() == "postgresql"
+        else "Opening the verified saved data..."
+    )
+    with st.spinner(loading):
         try:
             data = load(mode())
         except DataUnavailable as error:
             st.error(str(error))
-            st.caption("Try selecting Saved data in the sidebar.")
+            st.caption(
+                "Check your connection and try again, or choose Saved data in the sidebar."
+            )
             st.stop()
     if mode() == "snapshot":
-        st.caption(
-            f"Data source · {MODES[mode()]} | Evidence {data['version']} | Snapshot {data['snapshot_date']}"
-        )
+        st.caption(f"Source: {MODES[mode()]} · Data saved on {data['snapshot_date']}")
     else:
         st.caption(
-            f"Data source · {MODES[mode()]} | Last successful data import {data['latest']['snapshot_utc']} UTC"
+            f"Source: {MODES[mode()]} · Last data import: {data['latest']['snapshot_utc']} UTC"
         )
     return data
 
