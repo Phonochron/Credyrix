@@ -1,5 +1,15 @@
 # Credyrix: Lending Portfolio Intelligence System
 
+> **Educational credit portfolio analytics, model evidence, and lending simulations.**
+
+[Live demo](https://credyrix-main.streamlit.app/) · [Dashboard](#interactive-dashboard) · [Data and attribution](docs/UCI_DATASET_CARD.md) · [Model card](docs/MODEL_CARD.md)
+
+Credyrix brings historical UCI credit-card observations together with a separate synthetic lending example, interactive analysis, model evaluation, and reporting workflows.
+
+**Scope:** Historical data and synthetic scenarios serve educational analysis. The model is not suitable for real lending decisions. See the deployment and testing reports below for the status of verification and remaining checks.
+
+**Stack:** Python · Streamlit · PostgreSQL · pandas · scikit-learn
+
 Reporting and business intelligence (v0.7.0) adds a Reporting Center, six report types, a 12-sheet
 executive workbook, and BI-ready exports. Reporting and business intelligence is accepted as
 **PASS WITH DEFERRED MANUAL BROWSER VERIFICATION**.
